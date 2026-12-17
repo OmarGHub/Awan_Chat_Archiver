@@ -1,0 +1,4 @@
+# Only for building the exe and running the tests.
+pyinstaller==6.22.3
+pytest
+wa-crypt-tools

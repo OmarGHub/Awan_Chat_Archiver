@@ -1,0 +1,1146 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Awan Chat Archiver\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/awan_chat_archiver/export.py
+msgid "Missing media"
+msgstr "الوسائط المفقودة"
+
+#: src/awan_chat_archiver/export.py
+msgid "Me"
+msgstr "أنا"
+
+#: src/awan_chat_archiver/export.py
+msgid "Archive"
+msgstr "الأرشيف"
+
+#: src/awan_chat_archiver/export.py
+msgid "Exported on"
+msgstr "تاريخ التصدير"
+
+#: src/awan_chat_archiver/export.py
+msgid "Exported chats"
+msgstr "المحادثات المصدَّرة"
+
+#: src/awan_chat_archiver/export.py
+msgid "{n} chats"
+msgstr "المحادثات المحددة ({n})"
+
+#: src/awan_chat_archiver/export.py
+msgid "Missing from the archive itself (not on the phone when it was archived): {n}"
+msgstr "مفقودة من الأرشيف نفسه (لم تكن على الهاتف وقت الأرشفة): {n}"
+
+#: src/awan_chat_archiver/export.py
+msgid "Linked but not found in the archive folder: {n}"
+msgstr "لها رابط في الصفحة ولم يُعثر عليها في مجلد الأرشيف: {n}"
+
+#: src/awan_chat_archiver/export.py
+msgid "messages"
+msgstr "رسالة"
+
+#: src/awan_chat_archiver/export.py
+msgid "{n} missing"
+msgstr "وسائط مفقودة: {n}"
+
+#: src/awan_chat_archiver/export.py
+msgid "Document"
+msgstr "مستند"
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "A file is missing from the backup:"
+msgstr "ملف ناقص من النسخة:"
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "Stopped by the user."
+msgstr "أوقفه المستخدم."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "The key does not open this backup. Check the 64 digits."
+msgstr "المفتاح لا يفتح هذه النسخة. تأكد من الخانات الـ64."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "The key must be 64 characters: digits 0-9 and letters a-f."
+msgstr "المفتاح 64 خانة: أرقام من 0 إلى 9 وحروف من a إلى f."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "Choose the output folder."
+msgstr "اختر مجلد الناتج."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "The output folder cannot be inside the backup folder, or the other way round."
+msgstr "لا يكون مجلد الناتج داخل مجلد النسخة، ولا العكس."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "The output folder holds the output of a run that did not succeed. Rename or move it first, then start again."
+msgstr "في مجلد الناتج ناتجُ تشغيل لم ينجح. غيّر اسمه أو انقله أولاً، ثم ابدأ من جديد."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "The output folder is not empty and does not hold an archive. Choose an empty folder or a previous archive."
+msgstr "مجلد الناتج ليس فارغاً وليس فيه أرشيف. اختر مجلداً فارغاً أو أرشيفاً سابقاً."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "The contacts file was not found."
+msgstr "لم يُعثر على ملف جهات الاتصال."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "Verification failed: the new archive was not kept."
+msgstr "فشل التحقق، فلم يُعتمد الأرشيف الجديد."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "Unexpected error."
+msgstr "خطأ غير متوقع."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "Not enough free space on the output drive."
+msgstr "المساحة الحرة على قرص الناتج لا تكفي."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "The decrypted message database is damaged."
+msgstr "قاعدة بيانات الرسائل بعد فك التشفير تالفة."
+
+#: src/awan_chat_archiver/pipeline.py
+msgid "The export stopped with an error. See the log for details."
+msgstr "توقف التصدير بخطأ. التفاصيل في السجل."
+
+#: src/awan_chat_archiver/sources.py
+msgid "The backup was not found."
+msgstr "لم يُعثر على النسخة الاحتياطية."
+
+#: src/awan_chat_archiver/sources.py
+msgid "No WhatsApp backup (Databases\\msgstore.db.crypt15) was found inside."
+msgstr "لم يُعثر بداخلها على نسخة واتساب (Databases\\msgstore.db.crypt15)."
+
+#: src/awan_chat_archiver/sources.py
+msgid "This backup is not end-to-end encrypted (crypt14). This version reads end-to-end encrypted backups (crypt15) made with a 64-digit key."
+msgstr "هذه النسخة ليست مشفّرة تشفيراً تاماً (crypt14). هذا الإصدار يقرأ النسخ المشفّرة تشفيراً تاماً (crypt15) بمفتاح من 64 خانة."
+
+#: src/awan_chat_archiver/sources.py
+msgid "Choose a folder or a zip / tar file."
+msgstr "اختر مجلداً أو ملفاً مضغوطاً (zip / tar)."
+
+#: src/awan_chat_archiver/sources.py
+msgid "The compressed file cannot be read. It may be incomplete or damaged."
+msgstr "تعذّرت قراءة الملف المضغوط. ربما هو ناقص أو تالف."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "About"
+msgstr "حول"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Licenses"
+msgstr "التراخيص"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Project page"
+msgstr "صفحة المشروع"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Close"
+msgstr "إغلاق"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "WhatsApp is a trademark of WhatsApp LLC. This program is not affiliated with, sponsored or endorsed by WhatsApp or Meta."
+msgstr "العلامة التجارية WhatsApp مملوكة لشركة WhatsApp LLC، وهذا البرنامج غير تابع لواتساب أو Meta، ولا برعايتهما أو اعتمادهما."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Works offline: it sends nothing and never saves the key."
+msgstr "يعمل دون إنترنت: لا يرسل شيئاً ولا يحفظ المفتاح أبداً."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "New archive"
+msgstr "أرشفة جديدة"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Search"
+msgstr "بحث"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Stop"
+msgstr "إيقاف"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Stop archiving? The partial output will be moved to _Failed and the previous archive put back."
+msgstr "إيقاف الأرشفة؟ سيُنقل الناتج الناقص إلى _Failed ويعود الأرشيف السابق إلى مكانه."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Archiving is running. Stop it and close? The partial output will be moved to _Failed and the previous archive put back."
+msgstr "الأرشفة جارية. إيقافها والإغلاق؟ سيُنقل الناتج الناقص إلى _Failed ويعود الأرشيف السابق إلى مكانه."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Version {v}"
+msgstr "الإصدار {v}"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Engine: WhatsApp Chat Exporter {v}"
+msgstr "المحرك: WhatsApp Chat Exporter {v}"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Developed by {name}"
+msgstr "تطوير {name}"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Free software under the GNU General Public License, version 3 or later ({id})."
+msgstr "برنامج حر برخصة جنو العمومية، الإصدار 3 أو أحدث ({id})."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Something went wrong in the window. Nothing was deleted. The details are in:"
+msgstr "حدث خطأ في النافذة. لم يُحذف شيء. التفاصيل في:"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Reminder: these chats also belong to other people. Make sure they reach only those entitled to see them. This responsibility is yours alone."
+msgstr "تذكير: هذه المحادثات تخص أشخاصاً آخرين أيضاً، فاحرص على عدم وصولها إلا إلى من يحق له الاطلاع عليها، فهذه مسؤولية تتحملها أنت وحدك."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Reminder: this chat also belongs to other people. Make sure it reaches only those entitled to see it. This responsibility is yours alone."
+msgstr "تذكير: هذه المحادثة تخص أشخاصاً آخرين أيضاً، فاحرص على عدم وصولها إلا إلى من يحق له الاطلاع عليها، فهذه مسؤولية تتحملها أنت وحدك."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "{s} KB"
+msgstr "{s} كيلوبايت"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Export chats"
+msgstr "تصدير المحادثات"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Filter by name"
+msgstr "تصفية بالاسم"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "A picture shared in two chats is saved once, and the file has an index page of the chats."
+msgstr "الصورة المشتركة بين محادثتين تُحفظ مرة واحدة، وفي الملف صفحة فهرس بالمحادثات."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Preparing…"
+msgstr "جارٍ التحضير…"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "{s} GB"
+msgstr "{s} جيجابايت"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "{s} MB"
+msgstr "{s} ميجابايت"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "One file per chat"
+msgstr "ملف لكل محادثة"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "One file for all the selected chats"
+msgstr "ملف واحد لكل المحادثات المحددة"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Select all"
+msgstr "تحديد الكل"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Clear selection"
+msgstr "إلغاء التحديد"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Chat"
+msgstr "المحادثة"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Messages"
+msgstr "الرسائل"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Size"
+msgstr "الحجم"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Missing"
+msgstr "مفقودة"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Export"
+msgstr "تصدير"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Reading the chats of the archive…"
+msgstr "جارٍ قراءة محادثات الأرشيف…"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "No archive to export from yet."
+msgstr "لا يوجد بعد أرشيف يُصدَّر منه."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Choose the chats to export."
+msgstr "حدد المحادثات التي تريد تصديرها."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "1 chat, 1 file"
+msgstr "محادثة واحدة في ملف واحد"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "A picture shared in two chats is copied into the file of each."
+msgstr "الصورة المشتركة بين محادثتين تُنسخ في ملف كل منهما."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Counting the files…"
+msgstr "جارٍ حساب الملفات…"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Media missing from the archive itself"
+msgstr "وسائط مفقودة من الأرشيف أصلاً"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "It was not on the phone when the archive was made. It shows on the page as in your archive, and is listed in a file inside the export."
+msgstr "لم تكن على الهاتف وقت الأرشفة. تظهر في الصفحة كما في أرشيفك، وقائمتها في ملف داخل التصدير."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Choose the folder to save in."
+msgstr "اختر مجلد الحفظ."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Save the export outside the archive folder: it is not part of the archive."
+msgstr "احفظ التصدير خارج مجلد الأرشيف، فهو ليس جزءاً منه."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Stop the export? The chats already exported stay as they are; the one being exported now is not kept."
+msgstr "هل تريد إيقاف التصدير؟ المحادثات التي اكتمل تصديرها تبقى كما هي، أما المحادثة الجارية فلا يُحتفظ بها."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Open the export folder"
+msgstr "فتح مجلد التصدير"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Save in"
+msgstr "حفظ في"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "{n} chats in one file"
+msgstr "المحادثات {n} في ملف واحد"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Free space on the drive"
+msgstr "المساحة الحرة في القرص"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Links that do not find their file"
+msgstr "روابط لا تجد ملفها"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "The files were in the archive and then disappeared from its folder. They are listed in the same file."
+msgstr "كانت في الأرشيف ثم اختفت من مجلده. قائمتها في الملف نفسه."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Export finished: {ok} of {n}"
+msgstr "انتهى التصدير: {ok} من {n}"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Done"
+msgstr "تم"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Stopped, not kept"
+msgstr "أُوقف، ولم يُحتفظ به"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Counting messages and files: {i} of {n} chats. You can choose and export meanwhile."
+msgstr "جارٍ عدّ الرسائل والملفات: {i} من {n} محادثة. يمكنك الاختيار والتصدير في أثناء ذلك."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Chats: {n}"
+msgstr "المحادثات: {n}"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "{n} chats, {n} files"
+msgstr "المحادثات {n}، والملفات {n}"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Not enough for the export."
+msgstr "لا تكفي للتصدير."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Chat {i} of {n}: {name}"
+msgstr "المحادثة {i} من {n}: {name}"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Failed"
+msgstr "فشل"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "Not enough free space: the export needs {n}, the drive has {f}."
+msgstr "المساحة الحرة لا تكفي: يحتاج التصدير {n}، وفي القرص {f}."
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "{n} missing from the archive, listed in the file"
+msgstr "مفقود من الأرشيف {n}، وقائمته داخل الملف"
+
+#: src/awan_chat_archiver/gui/export_dialog.py
+msgid "{n} links without a file"
+msgstr "روابط بلا ملف {n}"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "HTML pages"
+msgstr "صفحات HTML"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "HTML pages and text copy"
+msgstr "صفحات HTML ونسخة نصية"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Hidden chats excluded (on this screen)"
+msgstr "المحادثات المخفية مستبعدة (من هذه الشاشة)"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Separate copy per chat"
+msgstr "نسخة مفصولة لكل محادثة"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Message date inside photo data (EXIF)"
+msgstr "تاريخ الرسالة داخل بيانات الصور (EXIF)"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Date in media file names"
+msgstr "التاريخ في أسماء ملفات الوسائط"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "1. WhatsApp backup (Android)"
+msgstr "1. النسخة الاحتياطية لواتساب (أندرويد)"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Compressed file (zip / tar)"
+msgstr "ملف مضغوط (zip / tar)"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Folder"
+msgstr "مجلد"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "2. Encryption key"
+msgstr "2. مفتاح التشفير"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Show"
+msgstr "إظهار"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "3. Output folder"
+msgstr "3. مجلد الناتج"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "4. Contacts"
+msgstr "4. جهات الاتصال"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "5. Options"
+msgstr "5. خيارات"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Include hidden chats"
+msgstr "تضمين المحادثات المخفية"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Chats archived or hidden in WhatsApp. Not saved: it is on again for every archive."
+msgstr "المؤرشفة والمخفية في واتساب. لا يُحفظ هذا الاختيار، فيعود مفعّلاً في كل أرشفة."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Orphaned media report"
+msgstr "تقرير الوسائط اليتيمة"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Files no message points to, some of them from deleted messages."
+msgstr "ملفات لا تشير إليها أي رسالة، وبعضها من رسائل محذوفة."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Build the search index"
+msgstr "بناء فهرس البحث"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Built after verification passes, to search this archive with the others."
+msgstr "يُبنى بعد نجاح التحقق، ليبحث في هذا الأرشيف مع غيره."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Verification"
+msgstr "التحقق"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Start archiving"
+msgstr "ابدأ الأرشفة"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Save settings"
+msgstr "حفظ الإعدادات"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Waiting"
+msgstr "بالانتظار"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Running"
+msgstr "جارٍ"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Not requested"
+msgstr "غير مطلوب"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Stages"
+msgstr "المراحل"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Check the backup, the key and the space"
+msgstr "فحص النسخة والمفتاح والمساحة"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Move the previous archive"
+msgstr "نقل الأرشيف السابق"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Copy the backup into the archive"
+msgstr "نسخ النسخة إلى الأرشيف"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Decrypt the messages and contacts"
+msgstr "فك التشفير: الرسائل وجهات الاتصال"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Export the chats"
+msgstr "تصدير المحادثات"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Verify the archive"
+msgstr "التحقق من الأرشيف"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Archive complete. Verification result: OK"
+msgstr "اكتمل الأرشيف، ونتيجة التحقق: سليم"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "No chat is missing and no content differs from the database."
+msgstr "لا توجد محادثة مفقودة ولا محتوى غير مطابق لقاعدة البيانات."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Back to setup"
+msgstr "رجوع إلى الإعداد"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Matched by number and content"
+msgstr "مطابقة بالرقم والمحتوى"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Page found and its texts match"
+msgstr "الصفحة موجودة ونصوصها مطابقة"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Found by content"
+msgstr "وُجدت بالمحتوى"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Found by searching their texts"
+msgstr "وُجدت بالبحث في نصوصها"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Name only"
+msgstr "بالاسم فقط"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "No unique text to compare; the page exists"
+msgstr "لا نص فريد فيها للمقارنة، والصفحة موجودة"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Cannot be verified"
+msgstr "لا يمكن التحقق"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "No text at all, such as media only"
+msgstr "بلا نصوص أصلاً، كالوسائط فقط"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Excluded by a filter"
+msgstr "مستبعدة بالتصفية"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Left out on purpose by this run's filters"
+msgstr "استُبعدت عن قصد بتصفية هذه الأرشفة"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Content mismatch"
+msgstr "محتوى غير مطابق"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Blocks the archive if it appears"
+msgstr "يمنع اعتماد الأرشيف إن ظهر"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Status"
+msgstr "الحالة"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Chats"
+msgstr "المحادثات"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Meaning"
+msgstr "المعنى"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Choose the backup, the key and the output folder, then start. Nothing is deleted while it runs."
+msgstr "اختر النسخة والمفتاح ومكان الناتج، ثم ابدأ. لا يُحذف أي شيء أثناء العمل."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Optional: a contacts file (.vcf) exported from the phone or Google Contacts adds names that WhatsApp does not hold."
+msgstr "اختياري: ملف جهات اتصال (.vcf) مصدَّر من الهاتف أو من جهات اتصال Google يضيف أسماء لا يحفظها واتساب."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Runs automatically after the export and compares the database with the archive pages, chat by chat. It cannot be skipped, and an archive that fails it is not kept."
+msgstr "يعمل تلقائياً بعد التصدير، ويقارن قاعدة البيانات بصفحات الأرشيف محادثةً محادثة. لا يمكن إيقافه، ولا يُعتمد أرشيف لم ينجح فيه."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Creating the archive"
+msgstr "جارٍ إنشاء الأرشيف"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "You can minimize the window and keep working."
+msgstr "يمكنك تصغير النافذة ومتابعة عملك."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Log"
+msgstr "السجل"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Stopping moves the partial output to _Failed and puts the previous archive back."
+msgstr "عند الإيقاف يُنقل الناتج الناقص إلى _Failed ويعود الأرشيف السابق إلى مكانه."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "The new archive was not kept"
+msgstr "لم يُعتمد الأرشيف الجديد"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "The archive was not created"
+msgstr "لم يُنشأ الأرشيف"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Nothing was deleted."
+msgstr "لم يُحذف شيء."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Nothing was deleted, and your previous archive is where it was."
+msgstr "لم يُحذف شيء، وأرشيفك السابق في مكانه كما كان."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "What happened"
+msgstr "ما الذي حدث"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Open archive"
+msgstr "فتح الأرشيف"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Verification report"
+msgstr "تقرير التحقق"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Copy run details"
+msgstr "نسخ معلومات التشغيل"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "No splitting"
+msgstr "بلا تقسيم"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Automatic splitting"
+msgstr "تقسيم تلقائي"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Pages of {n} MB"
+msgstr "صفحات بحجم {n} MB"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Country code for numbers without one"
+msgstr "رمز الدولة للأرقام التي بلا رمز"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "{n} / 64 digits · The key is never saved to a file and is cleared after every run."
+msgstr "{n} / 64 خانة · المفتاح لا يُحفظ في أي ملف ويُمسح بعد كل أرشفة."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "The size and the key are checked when you start."
+msgstr "يُفحص الحجم والمفتاح عند البدء."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "This folder holds the output of a run that did not succeed. Rename or move it first, then start again."
+msgstr "في هذا المجلد ناتجُ تشغيل لم ينجح. غيّر اسمه أو انقله أولاً، ثم ابدأ من جديد."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Elapsed"
+msgstr "الوقت المنقضي"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "No previous archive"
+msgstr "لا يوجد أرشيف سابق"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "chats with messages"
+msgstr "محادثة فيها رسائل"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "contact cards"
+msgstr "بطاقة اتصال"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "orphaned media files"
+msgstr "ملف وسائط يتيم"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Your previous archive, if there was one, is in its place."
+msgstr "أرشيفك السابق، إن وُجد، في مكانه."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Verification details"
+msgstr "تفاصيل التحقق"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Search archive"
+msgstr "بحث في الأرشيف"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Orphaned media"
+msgstr "الوسائط اليتيمة"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Open failed folder"
+msgstr "فتح مجلد الفشل"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Date range only: {a} to {b} (in Settings)"
+msgstr "فترة محددة فقط: {a} إلى {b} (من الإعدادات)"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Size {s} GB · {f} files"
+msgstr "الحجم {s} GB · {f} ملف"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "This folder holds a previous archive. It will be moved to {p} before starting, never deleted."
+msgstr "يوجد أرشيف سابق في هذا المجلد. سيُنقل قبل البدء إلى {p} ولا يُحذف."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "This folder is not empty and holds no archive. Choose an empty folder."
+msgstr "هذا المجلد ليس فارغاً وليس فيه أرشيف. اختر مجلداً فارغاً."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "The run stopped before anything was moved or written to the output folder."
+msgstr "توقف التشغيل قبل أن يُنقل أي شيء أو يُكتب في مجلد الناتج."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Only chats of these numbers: {n} (in Settings)"
+msgstr "محادثات هذه الأرقام فقط: {n} (من الإعدادات)"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Excluded numbers: {n} (in Settings)"
+msgstr "أرقام مستبعدة: {n} (من الإعدادات)"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Change"
+msgstr "تغيير"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "The new output was moved as it is to {p} for you to inspect."
+msgstr "نُقل الناتج الجديد كما هو إلى {p} لتفحصه."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Your previous archive stays in {p}: it could not go back while the new output holds its place."
+msgstr "أرشيفك السابق باقٍ في {p}: لم يمكن إرجاعه ما دام الناتج الجديد في مكانه."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "The verification report and the log are in {p}."
+msgstr "تقرير التحقق والسجل في {p}."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "The log is saved in {p}."
+msgstr "حُفظ السجل في {p}."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Hidden chats included: {n}"
+msgstr "المحادثات المخفية المضمّنة: {n}"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "New archive: {p}"
+msgstr "الأرشيف الجديد: {p}"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Change settings"
+msgstr "تغيير الإعدادات"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Current settings:"
+msgstr "الإعدادات الحالية:"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "No filters"
+msgstr "بلا تصفية"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Windows did not let the new output be moved (a program is using some of its files), so it stays as it is in {p}. Rename or move it yourself before the next archive."
+msgstr "لم يسمح ويندوز بنقل الناتج الجديد (برنامج يستعمل بعض ملفاته)، فبقي كما هو في {p}. غيّر اسمه أو انقله بنفسك قبل الأرشفة القادمة."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "The previous archive is kept in {p}. Delete it yourself once you have checked the new one."
+msgstr "الأرشيف السابق محفوظ في {p}. احذفه يدوياً بعد أن تراجع الجديد."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Search index: ready, {n} messages."
+msgstr "فهرس البحث: جاهز، {n} رسالة."
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "This archive is filtered, so it will not be complete:"
+msgstr "هذه الأرشفة مصفّاة، فلن يكون الأرشيف كاملاً:"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Media"
+msgstr "الوسائط"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Contact cards"
+msgstr "بطاقات الاتصال"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Index files"
+msgstr "ملفات الفهرس"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Calls"
+msgstr "المكالمات"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Contacts"
+msgstr "جهات الاتصال"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Reactions"
+msgstr "التفاعلات"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "Text copies"
+msgstr "النسخ النصية"
+
+#: src/awan_chat_archiver/gui/pages.py
+msgid "This archive is filtered, so it is not complete:"
+msgstr "هذا الأرشيف مصفّى، فهو ليس كاملاً:"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Words to find"
+msgstr "الكلمات المطلوبة"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Double-click a result to open its page in the browser at that message."
+msgstr "انقر نقراً مزدوجاً على نتيجة لتُفتح صفحتها في المتصفح عند الرسالة نفسها."
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Open at message"
+msgstr "فتح عند الرسالة"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Export chats…"
+msgstr "تصدير المحادثات…"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Manage archives"
+msgstr "إدارة الأرشيفات"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Choose an archive folder"
+msgstr "اختر مجلد أرشيف"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Rename"
+msgstr "إعادة تسمية"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Name"
+msgstr "الاسم"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Search the archives"
+msgstr "بحث في الأرشيفات"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Arabic text matches across hamza forms, taa marbuta and alef maqsura, ignoring diacritics and tatweel."
+msgstr "يطابق صور الهمزة والتاء المربوطة والألف المقصورة، ويتجاهل التشكيل والتطويل."
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Archives"
+msgstr "الأرشيفات"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Period"
+msgstr "الفترة"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Sender"
+msgstr "المرسل"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Date"
+msgstr "التاريخ"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Message"
+msgstr "الرسالة"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "All"
+msgstr "الكل"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Removing an archive from this list does not delete any file."
+msgstr "إزالة أرشيف من هذه القائمة لا تحذف أي ملف."
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Add archive folder…"
+msgstr "إضافة مجلد أرشيف…"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "Remove from list"
+msgstr "إزالة من القائمة"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "This folder has no search index. Archive it again with \"Build the search index\" on."
+msgstr "هذا المجلد بلا فهرس بحث. أرشِفه من جديد مع تفعيل «بناء فهرس البحث»."
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "to"
+msgstr "إلى"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "No archive with a search index yet."
+msgstr "لا يوجد بعد أرشيف له فهرس بحث."
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "The page of this message was not found in the archive."
+msgstr "لم يُعثر على صفحة هذه الرسالة في الأرشيف."
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "{n} results in {c} chats · newest first"
+msgstr "{n} نتيجة في {c} محادثة · الأحدث أولاً"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "showing the first {n}"
+msgstr "تُعرض أول {n}"
+
+#: src/awan_chat_archiver/gui/search_page.py
+msgid "no index"
+msgstr "بلا فهرس"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "1. Output formats"
+msgstr "1. صيغ الناتج"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "The archive's main format; it cannot be turned off."
+msgstr "الصيغة الأساسية للأرشيف، ولا يمكن إيقافها."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Plain text copy (.txt)"
+msgstr "نسخة نصية (.txt)"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Raw text any program can read many years from now. Recommended."
+msgstr "نص خام يُقرأ بأي برنامج بعد سنوات طويلة. موصى به."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "JSON copy"
+msgstr "نسخة JSON"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "One file per chat, for developers or moving to other programs."
+msgstr "ملف لكل محادثة، للمبرمجين أو للنقل إلى برامج أخرى."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "2. Page splitting"
+msgstr "2. تقسيم الصفحات"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "No splitting: one page per chat"
+msgstr "بلا تقسيم: صفحة واحدة لكل محادثة"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Automatic: about 4 MB per page, with previous and next links"
+msgstr "تلقائي: نحو 4 MB لكل صفحة، مع روابط السابق والتالي"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Fixed size"
+msgstr "بحجم محدد"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "3. Pages"
+msgstr "3. الصفحات"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Hide profile pictures"
+msgstr "إخفاء الصور الشخصية"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Chat name"
+msgstr "اسم المحادثة"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "6. Compatibility"
+msgstr "6. التوافق"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Fix names ending with a dot"
+msgstr "إصلاح الأسماء المنتهية بنقطة"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "For keeping the archive on a USB stick or a FAT drive."
+msgstr "لحفظ الأرشيف على ذاكرة USB أو قرص بنظام FAT."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "4. Media"
+msgstr "4. الوسائط"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "A folder per chat with its media, in addition to the original folder."
+msgstr "مجلد لكل محادثة فيه وسائطها، إضافةً إلى المجلد الأصلي."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Photos show their real date in photo apps."
+msgstr "تظهر الصور بتاريخها الصحيح في برامج الصور."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Changes the file names inside the archive."
+msgstr "يغيّر أسماء الملفات داخل الأرشيف."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "5. Filtering"
+msgstr "5. التصفية"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "This computer's zone"
+msgstr "منطقة الجهاز"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Archive a date range only"
+msgstr "أرشفة فترة محددة فقط"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "7. Diagnostics"
+msgstr "7. التشخيص"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Detailed log"
+msgstr "سجل مفصّل"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Helps when reporting a problem; the log grows larger."
+msgstr "يفيد عند التبليغ عن خلل، ويكبر حجمه."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Save"
+msgstr "حفظ"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Restore defaults"
+msgstr "استعادة الافتراضي"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Write at least one date for the date range, or turn it off."
+msgstr "اكتب تاريخاً واحداً على الأقل للفترة، أو ألغِ تفعيلها."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Do you want to save your changes to the settings?"
+msgstr "هل تريد حفظ التعديلات على الإعدادات؟"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "If you don't save them, the settings stay as they were before you changed them."
+msgstr "إن لم تحفظها، تبقى الإعدادات كما كانت قبل التعديل."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Don't save"
+msgstr "عدم الحفظ"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Saved for the current Windows user and applied to every new archive."
+msgstr "تُحفظ لمستخدم ويندوز الحالي، وتُطبَّق على كل أرشفة جديدة."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Modern browsers open pages over 100 MB; splitting helps weaker computers."
+msgstr "المتصفحات الحديثة تفتح صفحات تتجاوز 100 MB، والتقسيم يفيد الأجهزة الأضعف."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Type ?? where the chat name should appear."
+msgstr "اكتب ?? حيث تريد أن يظهر اسم المحادثة."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "None"
+msgstr "بلا"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Numbers with the country code, separated by commas, for example 9665xxxxxxxx, 9665yyyyyyyy."
+msgstr "الأرقام برمز الدولة، تفصل بينها فواصل، مثل 9665xxxxxxxx, 9665yyyyyyyy."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Any filter makes the archive incomplete on purpose. Verification takes it into account, and the report states how the archive was filtered."
+msgstr "أي تصفية تجعل الأرشيف ناقصاً عن قصد. التحقق يعرف ذلك، ويُكتب في أول التقرير كيف صُفّي الأرشيف."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Settings saved."
+msgstr "حُفظت الإعدادات."
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Headline at the top of each page"
+msgstr "العنوان أعلى كل صفحة"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Time zone"
+msgstr "المنطقة الزمنية"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "From"
+msgstr "من"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Include only these numbers"
+msgstr "تضمين هذه الأرقام فقط"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Exclude these numbers"
+msgstr "استبعاد هذه الأرقام"
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "The first date is after the second. Swap them, or pick them again."
+msgstr "التاريخ الأول بعد الثاني. بدّلهما، أو اخترهما من جديد."
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "Browse…"
+msgstr "استعراض…"
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "Choose a date"
+msgstr "اختيار تاريخ"
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "Choose a folder"
+msgstr "اختر مجلداً"
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "Choose a file"
+msgstr "اختر ملفاً"
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "Today"
+msgstr "اليوم"
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "Clear"
+msgstr "مسح"
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "Write dates as YYYY-MM-DD, for example 2024-01-31."
+msgstr "اكتب التواريخ بصيغة YYYY-MM-DD، مثل 2024-01-31."
+

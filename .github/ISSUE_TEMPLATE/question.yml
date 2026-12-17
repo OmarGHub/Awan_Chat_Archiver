@@ -1,0 +1,20 @@
+name: Question
+description: How to do something, or what something means
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your 64-digit key, phone numbers, names, message texts or screenshots of chats.**
+        This page is public.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From the About window, if it is about the program's behaviour.

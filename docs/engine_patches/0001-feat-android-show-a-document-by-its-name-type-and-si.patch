@@ -1,0 +1,338 @@
+From 42179b940b6eb74c1869e0a19f80b0ed1be161bd Mon Sep 17 00:00:00 2001
+From: OMAR A ALHWAIRTH <38999826+OmarGHub@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 08:42:45 +0000
+Subject: [PATCH 1/2] feat(android): show a document by its name, type and size
+ (#296)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Pull request #296, merged upstream in dev (7f7d370) for the release after
+0.14.0, applied onto 0.14.0 for the Awan Chat Archiver engine, with the
+sentence of the merged version ("File can't be displayed here; check:"):
+
+- A document is shown by its name (its title as WhatsApp shows it, or the
+  file's own name) in place of the word "here" in the template's sentence,
+  coloured and underlined, with dir="auto"; a missing document shows its name;
+  the name is in the JSON output (file_name).
+- The document is drawn in its own box inside the bubble, with the file's type
+  and size ("PDF · 1.45 MB"); the caption under the box; file_size and
+  file_type in the JSON output.
+---
+ Whatsapp_Chat_Exporter/android_handler.py |   9 ++
+ Whatsapp_Chat_Exporter/data_model.py      |   6 ++
+ Whatsapp_Chat_Exporter/utility.py         |   1 +
+ Whatsapp_Chat_Exporter/whatsapp.html      |  20 +++-
+ Whatsapp_Chat_Exporter/whatsapp_old.html  |   8 +-
+ tests/test_android_document_name.py       | 115 ++++++++++++++++++++++
+ tests/test_incremental_merge.py           |   9 ++
+ 7 files changed, 160 insertions(+), 8 deletions(-)
+ create mode 100644 tests/test_android_document_name.py
+
+diff --git a/Whatsapp_Chat_Exporter/android_handler.py b/Whatsapp_Chat_Exporter/android_handler.py
+index 414d11f..45918fd 100644
+--- a/Whatsapp_Chat_Exporter/android_handler.py
++++ b/Whatsapp_Chat_Exporter/android_handler.py
+@@ -910,6 +910,11 @@ def _process_single_media(data, content, media_folder, mime, separate_media, fix
+             f"Please report the message type ({message.message_type}) to the developers."
+         )
+     message.media = True
++    # A document's text data is its title, the name WhatsApp shows for it: keep it as the
++    # file's name before message.data becomes the file's path.
++    title = None
++    if message.message_type == 9 and not message.meta and message.data:
++        title = str(message.data).replace(" <br>", " ").strip() or None
+ 
+     if file_path is not None and os.path.isfile(file_path):
+         # Set mime type
+@@ -960,7 +965,11 @@ def _process_single_media(data, content, media_folder, mime, separate_media, fix
+         else:
+             final_path = file_path
+         message.data = _to_html_media_path(final_path, media_folder)
++        message.file_name = title or os.path.basename(final_path)
++        message.file_size = os.path.getsize(final_path)
++        message.file_type = os.path.splitext(final_path)[1][1:].upper() or None
+     else:
++        message.file_name = title
+         message.data = "The media has not been downloaded" if file_path is None else "The media is missing"
+         message.mime = "media"
+         message.meta = True
+diff --git a/Whatsapp_Chat_Exporter/data_model.py b/Whatsapp_Chat_Exporter/data_model.py
+index a06d3da..f6492a9 100644
+--- a/Whatsapp_Chat_Exporter/data_model.py
++++ b/Whatsapp_Chat_Exporter/data_model.py
+@@ -415,6 +415,12 @@ class Message:
+         self.thumb = None  # Android specific
+         # Android specific: MIME type recorded by WhatsApp, kept when the file is missing
+         self.original_mime = None
++        # Android specific: name to show for a file that the page links to (a document's title,
++        # otherwise the file's own name)
++        self.file_name = None
++        # Android specific: size in bytes and type (the extension, in capitals) of a file that is present
++        self.file_size = None
++        self.file_type = None
+         self.sticker = False
+         self.reactions = {}
+         self.poll = None
+diff --git a/Whatsapp_Chat_Exporter/utility.py b/Whatsapp_Chat_Exporter/utility.py
+index 9d611a3..8817b7c 100644
+--- a/Whatsapp_Chat_Exporter/utility.py
++++ b/Whatsapp_Chat_Exporter/utility.py
+@@ -1045,6 +1045,7 @@ def setup_template(template: str | None, no_avatar: bool, experimental: bool = F
+         no_avatar=no_avatar
+     )
+     template_env.filters['sanitize_except'] = sanitize_except
++    template_env.filters['bytes_to_readable'] = bytes_to_readable
+     return template_env.get_template(template_file)
+ 
+ 
+diff --git a/Whatsapp_Chat_Exporter/whatsapp.html b/Whatsapp_Chat_Exporter/whatsapp.html
+index 5826f3f..55d0be7 100644
+--- a/Whatsapp_Chat_Exporter/whatsapp.html
++++ b/Whatsapp_Chat_Exporter/whatsapp.html
+@@ -404,7 +404,7 @@
+                                     {% elif msg.meta == true or msg.media == false and msg.data is none %}     
+                                         <div class="flex justify-center mb-2">
+                                             <div class="bg-[#FFF3C5] rounded-lg px-3 py-2 text-sm text-[#856404] flex items-center">
+-                                                {{ msg.data or 'Not supported WhatsApp internal message' }}
++                                                {{ msg.data or 'Not supported WhatsApp internal message' }}{% if msg.mime == "media" and msg.file_name %}: {{ msg.file_name }}{% endif %}
+                                             </div>
+                                         </div>
+                                         {% if msg.caption is not none %}
+@@ -427,7 +427,13 @@
+                                                     <source type="{{ msg.mime }}" data-src="{{ msg.data }}" />
+                                                 </video>
+                                             {% elif "/" in msg.mime %}
+-                                                The file cannot be displayed here, however it should be located at <a href="./{{ msg.data }}">here</a>
++                                                <div class="bg-black/5 rounded-md p-2">
++                                                    <span class="text-xs text-[#667781]">File can't be displayed here; check:</span>
++                                                    <a href="./{{ msg.data }}" class="block text-[#027eb5] underline break-words font-medium" dir="auto">{{ msg.file_name or "here" }}</a>
++                                                    {% if msg.file_size is not none %}
++                                                    <span class="block text-xs text-[#667781]">{% if msg.file_type %}{{ msg.file_type }} · {% endif %}{{ msg.file_size | bytes_to_readable }}</span>
++                                                    {% endif %}
++                                                </div>
+                                             {% else %}
+                                                 {% filter escape %}{{ msg.data }}{% endfilter %}
+                                             {% endif %}
+@@ -525,7 +531,7 @@
+                                     {% elif msg.meta == true or msg.media == false and msg.data is none %}
+                                         <div class="flex justify-center mb-2">
+                                             <div class="bg-[#FFF3C5] rounded-lg px-3 py-2 text-sm text-[#856404] flex items-center">
+-                                                {{ msg.data or 'Not supported WhatsApp internal message' }}
++                                                {{ msg.data or 'Not supported WhatsApp internal message' }}{% if msg.mime == "media" and msg.file_name %}: {{ msg.file_name }}{% endif %}
+                                             </div>
+                                         </div>
+                                         {% if msg.caption is not none %}
+@@ -548,7 +554,13 @@
+                                                     <source type="{{ msg.mime }}" data-src="{{ msg.data }}" />
+                                                 </video>
+                                             {% elif "/" in msg.mime %}
+-                                                The file cannot be displayed here, however it should be located at <a href="./{{ msg.data }}">here</a>
++                                                <div class="bg-black/5 rounded-md p-2">
++                                                    <span class="text-xs text-[#667781]">File can't be displayed here; check:</span>
++                                                    <a href="./{{ msg.data }}" class="block text-[#027eb5] underline break-words font-medium" dir="auto">{{ msg.file_name or "here" }}</a>
++                                                    {% if msg.file_size is not none %}
++                                                    <span class="block text-xs text-[#667781]">{% if msg.file_type %}{{ msg.file_type }} · {% endif %}{{ msg.file_size | bytes_to_readable }}</span>
++                                                    {% endif %}
++                                                </div>
+                                             {% else %}
+                                                 {% filter escape %}{{ msg.data }}{% endfilter %}
+                                             {% endif %}
+diff --git a/Whatsapp_Chat_Exporter/whatsapp_old.html b/Whatsapp_Chat_Exporter/whatsapp_old.html
+index 79b61bc..5f7acdb 100644
+--- a/Whatsapp_Chat_Exporter/whatsapp_old.html
++++ b/Whatsapp_Chat_Exporter/whatsapp_old.html
+@@ -131,7 +131,7 @@
+ 							{% endif %}
+ 							{% if msg.meta == true or msg.media == false and msg.data is none %}
+ 								<div class="w3-panel w3-border-blue w3-pale-blue w3-rightbar w3-leftbar w3-threequarter w3-center">
+-									<p>{{ msg.data or 'Not supported WhatsApp internal message' }}</p>
++									<p>{{ msg.data or 'Not supported WhatsApp internal message' }}{% if msg.mime == "media" and msg.file_name %}: {{ msg.file_name }}{% endif %}</p>
+ 								</div>
+ 								{% if msg.caption is not none %}
+ 								<div class="w3-container">
+@@ -156,7 +156,7 @@
+ 									</video>
+ 									{% elif "/" in msg.mime %}
+ 										<div class="w3-panel w3-border-blue w3-pale-blue w3-rightbar w3-leftbar w3-threequarter w3-center">
+-											<p>The file cannot be displayed here, however it should be located at <a href="./{{ msg.data }}">here</a></p>
++											<p>File can't be displayed here; check: <a href="./{{ msg.data }}" dir="auto">{{ msg.file_name or "here" }}</a></p>
+ 										</div>
+ 									{% else %}
+ 										{% filter escape %}{{ msg.data }}{% endfilter %}
+@@ -217,7 +217,7 @@
+ 							{% endif %}
+ 							{% if msg.meta == true or msg.media == false and msg.data is none %}
+ 								<div class="w3-panel w3-border-blue w3-pale-blue w3-rightbar w3-leftbar w3-threequarter w3-center">
+-									<p>{{ msg.data or 'Not supported WhatsApp internal message' }}</p>
++									<p>{{ msg.data or 'Not supported WhatsApp internal message' }}{% if msg.mime == "media" and msg.file_name %}: {{ msg.file_name }}{% endif %}</p>
+ 								</div>
+ 								{% if msg.caption is not none %}
+ 								<div class="w3-container">
+@@ -242,7 +242,7 @@
+ 									</video>
+ 									{% elif "/" in msg.mime %}
+ 										<div class="w3-panel w3-border-blue w3-pale-blue w3-rightbar w3-leftbar w3-threequarter w3-center">
+-											<p>The file cannot be displayed here, however it should be located at <a href="./{{ msg.data }}">here</a></p>
++											<p>File can't be displayed here; check: <a href="./{{ msg.data }}" dir="auto">{{ msg.file_name or "here" }}</a></p>
+ 										</div>
+ 									{% else %}
+ 										{% filter escape %}{{ msg.data }}{% endfilter %}
+diff --git a/tests/test_android_document_name.py b/tests/test_android_document_name.py
+new file mode 100644
+index 0000000..b012c6d
+--- /dev/null
++++ b/tests/test_android_document_name.py
+@@ -0,0 +1,115 @@
++"""A document is shown by its name: its title (message.text_data), otherwise the file's own name."""
++from mimetypes import MimeTypes
++
++import pytest
++
++from Whatsapp_Chat_Exporter.android_handler import _process_single_media
++from Whatsapp_Chat_Exporter.data_model import ChatCollection, ChatStore, Message
++from Whatsapp_Chat_Exporter.utility import Device, rendering, setup_template
++
++CHAT = "15550001111@s.whatsapp.net"
++IMAGE, DOCUMENT = 1, 9
++
++
++@pytest.fixture
++def media_folder(tmp_path):
++    docs = tmp_path / "Media" / "WhatsApp Documents"
++    docs.mkdir(parents=True)
++    (docs / "contract.pdf").write_bytes(b"%PDF")
++    (tmp_path / "Media" / "photo.jpg").write_bytes(b"JPEG")
++    return tmp_path
++
++
++def _process(media_folder, message_type, data, file_path, mime_type, caption=None):
++    message = Message(from_me=False, timestamp=1700000000, time=1700000000, key_id=1,
++                      message_type=message_type)
++    message.data = data
++    message.caption = caption
++    collection = ChatCollection()
++    chat = collection.add_chat(CHAT, ChatStore(Device.ANDROID))
++    chat.add_message(1, message)
++    content = {"key_remote_jid": CHAT, "message_row_id": 1, "file_path": file_path,
++               "mime_type": mime_type, "thumbnail": None, "file_hash": None}
++    _process_single_media(collection, content, str(media_folder), MimeTypes(), False)
++    return message, chat
++
++
++def test_document_title_becomes_its_name(media_folder):
++    message, _ = _process(media_folder, DOCUMENT, "Signed lease contract 2023",
++                          "Media/WhatsApp Documents/contract.pdf", "application/pdf", caption="Please sign")
++    assert message.file_name == "Signed lease contract 2023"
++    assert message.data.endswith("contract.pdf")
++    assert message.caption == "Please sign"
++
++
++def test_document_without_title_uses_the_file_name(media_folder):
++    message, _ = _process(media_folder, DOCUMENT, None,
++                          "Media/WhatsApp Documents/contract.pdf", "application/pdf")
++    assert message.file_name == "contract.pdf"
++
++
++def test_missing_document_keeps_its_title(media_folder):
++    message, _ = _process(media_folder, DOCUMENT, "Old invoice.pdf",
++                          "Media/WhatsApp Documents/gone.pdf", "application/pdf")
++    assert message.data == "The media is missing"
++    assert message.file_name == "Old invoice.pdf"
++
++
++def test_name_is_in_json(media_folder):
++    message, _ = _process(media_folder, DOCUMENT, "Signed lease contract 2023",
++                          "Media/WhatsApp Documents/contract.pdf", "application/pdf")
++    assert Message.from_json(message.to_json()).file_name == "Signed lease contract 2023"
++
++
++def _render(tmp_path, chat):
++    out = tmp_path / "page.html"
++    rendering(str(out), setup_template(None, True), "Alice", chat.values(), CHAT, None,
++              "https://cdn.tailwindcss.com", False, chat, "Chat history with ??")
++    return out.read_text(encoding="utf-8")
++
++
++def test_page_links_the_document_by_its_name(media_folder, tmp_path):
++    _, chat = _process(media_folder, DOCUMENT, "Lease <b>2023</b>",
++                       "Media/WhatsApp Documents/contract.pdf", "application/pdf", caption="Please sign")
++    page = _render(tmp_path, chat)
++    # shown as a link (Tailwind's base style takes the colour and underline from every link)
++    assert 'class="block text-[#027eb5] underline break-words font-medium" dir="auto">Lease &lt;b&gt;2023&lt;/b&gt;</a>' in page
++    assert "contract.pdf\" class=" in page
++    # the template's sentence stays; only the link text changes from "here" to the document's name
++    assert "File can't be displayed here; check:</span>" in page
++    assert "Please sign" in page
++
++
++def test_page_names_a_missing_document(media_folder, tmp_path):
++    _, chat = _process(media_folder, DOCUMENT, "Old invoice.pdf",
++                       "Media/WhatsApp Documents/gone.pdf", "application/pdf")
++    page = _render(tmp_path, chat)
++    assert "The media is missing: Old invoice.pdf" in page
++
++
++def test_message_without_a_name_keeps_here(tmp_path):
++    message = Message(from_me=False, timestamp=1700000000, time=1700000000, key_id=1, message_type=DOCUMENT)
++    message.media, message.mime, message.data = True, "application/pdf", "Media/x.pdf"
++    chat = ChatStore(Device.ANDROID)
++    chat.add_message(1, message)
++    page = _render(tmp_path, chat)
++    assert 'font-medium" dir="auto">here</a>' in page
++
++
++def test_document_shows_its_type_and_size(media_folder, tmp_path):
++    message, chat = _process(media_folder, DOCUMENT, "Signed lease contract 2023",
++                             "Media/WhatsApp Documents/contract.pdf", "application/pdf", caption="Please sign")
++    assert (message.file_size, message.file_type) == (4, "PDF")
++    page = _render(tmp_path, chat)
++    # an inset box inside the bubble, like WhatsApp: the sentence, the name, then type and size
++    assert 'class="bg-black/5 rounded-md p-2"' in page
++    assert ">PDF \u00b7 4 B</span>" in page
++    # the caption stays outside the box, as the message text
++    assert page.index("4 B</span>") < page.index("Please sign")
++
++
++def test_missing_document_has_no_size(media_folder):
++    message, _ = _process(media_folder, DOCUMENT, "Old invoice.pdf",
++                          "Media/WhatsApp Documents/gone.pdf", "application/pdf")
++    assert message.file_size is None and message.file_type is None
++
+diff --git a/tests/test_incremental_merge.py b/tests/test_incremental_merge.py
+index 350a9bf..1703a2a 100644
+--- a/tests/test_incremental_merge.py
++++ b/tests/test_incremental_merge.py
+@@ -107,6 +107,9 @@ chat_data_merged = {
+                 "caption": None,
+                 "thumb": None,
+                 "original_mime": None,
++                "file_name": None,
++                "file_size": None,
++                "file_type": None,
+                 "sticker": False,
+                 "message_type": None,
+                 "received_timestamp": None,
+@@ -131,6 +134,9 @@ chat_data_merged = {
+                 "caption": None,
+                 "thumb": None,
+                 "original_mime": None,
++                "file_name": None,
++                "file_size": None,
++                "file_type": None,
+                 "sticker": False,
+                 "message_type": None,
+                 "received_timestamp": None,
+@@ -155,6 +161,9 @@ chat_data_merged = {
+                 "caption": None,
+                 "thumb": None,
+                 "original_mime": None,
++                "file_name": None,
++                "file_size": None,
++                "file_type": None,
+                 "sticker": False,
+                 "message_type": None,
+                 "received_timestamp": None,
+-- 
+2.43.0
+

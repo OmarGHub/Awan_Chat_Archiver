@@ -1,0 +1,54 @@
+name: Bug report
+description: Something does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your 64-digit key, phone numbers, names, message texts or screenshots of chats.**
+        This page is public.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From the About window (program and engine).
+      placeholder: "Awan Chat Archiver 0.1.27, engine 0.14.0+awan.2"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: Numbered steps, if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: The error message, and which stage was running.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Run details
+      description: |
+        If a run failed, press "Copy run details" on the result screen and paste it here.
+        Your user folders are already written as %USERPROFILE%, %APPDATA% and so on, but anything
+        outside them is copied as it is: read it before posting and remove what you do not want public.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I checked that nothing above holds my key, phone numbers, names or message texts.
+          required: true

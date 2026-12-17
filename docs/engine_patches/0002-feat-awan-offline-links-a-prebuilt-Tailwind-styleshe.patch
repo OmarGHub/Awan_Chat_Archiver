@@ -1,0 +1,291 @@
+From 46d48923979f6b503d4864aff856419e59df1028 Mon Sep 17 00:00:00 2001
+From: OMAR A ALHWAIRTH <38999826+OmarGHub@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 09:50:27 +0000
+Subject: [PATCH 2/2] feat(awan): --offline links a prebuilt Tailwind
+ stylesheet for the default template
+
+Awan's own change, kept in its bundled engine; not proposed upstream (the
+maintainer chose, in #238, to download the Tailwind browser runtime instead
+of shipping a built file).
+
+With --offline, upstream downloads Tailwind's browser runtime (about 280 KB of
+JavaScript) from cdnjs when the export is made, and stops before writing any
+page if it cannot; the pages then build their styles in the browser each time
+they are opened (a 29 MB page opened in 12.2 s instead of 7.6 s with a
+stylesheet). W3.CSS is downloaded too, though the default template does not
+use it.
+
+Ship a stylesheet built ahead from whatsapp.html with Tailwind CSS 4.3.5
+(Whatsapp_Chat_Exporter/static/tailwind.css, about 15 KB, with Tailwind's MIT
+notice). scripts/tailwind/build_stylesheet.py takes the @theme block from the
+template itself and scans it for classes, so the two cannot drift apart. With
+--offline and the default template (and without --embed-css), the stylesheet
+is copied to the offline folder and linked; nothing is downloaded and the
+pages need no script. Custom and old templates, --embed-css, and exports
+without --offline behave as upstream.
+
+The upstream checksum test now uses a custom template, where the download
+still happens.
+---
+ Whatsapp_Chat_Exporter/android_handler.py  | 12 +++-
+ Whatsapp_Chat_Exporter/static/tailwind.css |  2 +
+ Whatsapp_Chat_Exporter/utility.py          | 24 +++++++
+ pyproject.toml                             |  2 +-
+ scripts/tailwind/build_stylesheet.py       | 48 +++++++++++++
+ tests/test_android_html_generation.py      |  3 +-
+ tests/test_offline_prebuilt_css.py         | 79 ++++++++++++++++++++++
+ 7 files changed, 166 insertions(+), 4 deletions(-)
+ create mode 100644 Whatsapp_Chat_Exporter/static/tailwind.css
+ create mode 100644 scripts/tailwind/build_stylesheet.py
+ create mode 100644 tests/test_offline_prebuilt_css.py
+
+diff --git a/Whatsapp_Chat_Exporter/android_handler.py b/Whatsapp_Chat_Exporter/android_handler.py
+index 45918fd..51e6a6b 100644
+--- a/Whatsapp_Chat_Exporter/android_handler.py
++++ b/Whatsapp_Chat_Exporter/android_handler.py
+@@ -17,6 +17,7 @@ from Whatsapp_Chat_Exporter.utility import rendering, get_file_name, setup_templ
+ from Whatsapp_Chat_Exporter.utility import (
+     get_status_location,
+     get_tailwind_location,
++    get_prebuilt_tailwind,
+     convert_time_unit,
+     get_jid_map_selection,
+     _to_html_media_path
+@@ -1414,6 +1415,7 @@ def create_html(
+     embed_css=False,
+ ):
+     """Generate HTML chat files from data."""
++    default_template = template is None and not experimental
+     template = setup_template(template, no_avatar, experimental)
+ 
+     total_row_number = len(data)
+@@ -1422,8 +1424,14 @@ def create_html(
+     if not os.path.isdir(output_folder):
+         os.mkdir(output_folder)
+ 
+-    w3css = get_status_location(output_folder, offline_static)
+-    tailwindcss = get_tailwind_location(output_folder, offline_static, embed_css)
++    if default_template and offline_static and not embed_css:
++        # The default template's stylesheet, built ahead, is copied next to the pages: they need
++        # no script, and nothing is downloaded (W3.CSS is for the old template only)
++        w3css = None
++        tailwindcss, embed_css = get_prebuilt_tailwind(output_folder, offline_static), True
++    else:
++        w3css = get_status_location(output_folder, offline_static)
++        tailwindcss = get_tailwind_location(output_folder, offline_static, embed_css)
+     used_file_names = set()
+ 
+     with tqdm(total=total_row_number, desc="Generating HTML", unit="file", leave=False) as pbar:
+diff --git a/Whatsapp_Chat_Exporter/static/tailwind.css b/Whatsapp_Chat_Exporter/static/tailwind.css
+new file mode 100644
+index 0000000..a3a50a5
+--- /dev/null
++++ b/Whatsapp_Chat_Exporter/static/tailwind.css
+@@ -0,0 +1,2 @@
++/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
++@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-y-reverse:0;--tw-space-x-reverse:0;--tw-border-style:solid;--tw-font-weight:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-duration:initial}}}@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-gray-100:oklch(96.7% .003 264.542);--color-gray-200:oklch(92.8% .006 264.531);--color-black:#000;--color-white:#fff;--spacing:.25rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--font-weight-medium:500;--font-weight-semibold:600;--radius-md:.375rem;--radius-lg:.5rem;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-whatsapp-light:#e7ffdb;--color-whatsapp:#25d366;--color-whatsapp-dark:#075e54;--color-whatsapp-chat:#efeae2;--color-whatsapp-chat-light:#f0f2f5}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.top-0{top:0}.top-full{top:100%}.-right-2{right:calc(var(--spacing) * -2)}.right-3{right:calc(var(--spacing) * 3)}.-bottom-3{bottom:calc(var(--spacing) * -3)}.bottom-full{bottom:100%}.-left-2{left:calc(var(--spacing) * -2)}.z-50{z-index:50}.-mt-1{margin-top:calc(var(--spacing) * -1)}.mt-0\.5{margin-top:calc(var(--spacing) * .5)}.mt-1{margin-top:var(--spacing)}.mr-2{margin-right:calc(var(--spacing) * 2)}.mr-3{margin-right:calc(var(--spacing) * 3)}.mb-0\.5{margin-bottom:calc(var(--spacing) * .5)}.mb-1{margin-bottom:var(--spacing)}.mb-1\.5{margin-bottom:calc(var(--spacing) * 1.5)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-6{margin-bottom:calc(var(--spacing) * 6)}.ml-1{margin-left:var(--spacing)}.ml-2{margin-left:calc(var(--spacing) * 2)}.block{display:block}.flex{display:flex}.hidden{display:none}.h-1\.5{height:calc(var(--spacing) * 1.5)}.h-5{height:calc(var(--spacing) * 5)}.h-8{height:calc(var(--spacing) * 8)}.h-10{height:calc(var(--spacing) * 10)}.h-full{height:100%}.h-screen{height:100vh}.w-5{width:calc(var(--spacing) * 5)}.w-8{width:calc(var(--spacing) * 8)}.w-10{width:calc(var(--spacing) * 10)}.w-full{width:100%}.max-w-\[80\%\]{max-width:80%}.min-w-\[4px\]{min-width:4px}.flex-1{flex:1}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.cursor-help{cursor:help}.cursor-pointer{cursor:pointer}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-baseline{align-items:baseline}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.justify-start{justify-content:flex-start}.gap-1{gap:var(--spacing)}.gap-2{gap:calc(var(--spacing) * 2)}:where(.space-y-2>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-x-3>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing) * 3) * var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-x-reverse)))}:where(.space-x-4>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing) * 4) * var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-x-reverse)))}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-md{border-radius:var(--radius-md)}.border{border-style:var(--tw-border-style);border-width:1px}.border-4{border-style:var(--tw-border-style);border-width:4px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-l{border-left-style:var(--tw-border-style);border-left-width:1px}.border-l-4{border-left-style:var(--tw-border-style);border-left-width:4px}.border-\[\#d1d7db\]{border-color:#d1d7db}.border-gray-200{border-color:var(--color-gray-200)}.border-transparent{border-color:#0000}.border-whatsapp{border-color:var(--color-whatsapp)}.border-t-black{border-top-color:var(--color-black)}.bg-\[\#1f2c34\]{background-color:#1f2c34}.bg-\[\#FFF3C5\]{background-color:#fff3c5}.bg-\[\#e1f2fb\]{background-color:#e1f2fb}.bg-black{background-color:var(--color-black)}.bg-black\/5{background-color:#0000000d}@supports (color:color-mix(in lab, red, red)){.bg-black\/5{background-color:color-mix(in oklab, var(--color-black) 5%, transparent)}}.bg-gray-100{background-color:var(--color-gray-100)}.bg-gray-200{background-color:var(--color-gray-200)}.bg-whatsapp{background-color:var(--color-whatsapp)}.bg-whatsapp-chat-light{background-color:var(--color-whatsapp-chat-light)}.bg-whatsapp-dark{background-color:var(--color-whatsapp-dark)}.bg-whatsapp-light{background-color:var(--color-whatsapp-light)}.bg-white{background-color:var(--color-white)}.object-cover{object-fit:cover}.p-1{padding:var(--spacing)}.p-2{padding:calc(var(--spacing) * 2)}.p-3{padding:calc(var(--spacing) * 3)}.p-5{padding:calc(var(--spacing) * 5)}.px-1\.5{padding-inline:calc(var(--spacing) * 1.5)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-3{padding-inline:calc(var(--spacing) * 3)}.py-0\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-2{padding-block:calc(var(--spacing) * 2)}.pt-1{padding-top:var(--spacing)}.text-right{text-align:right}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[10px\]{font-size:10px}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.break-words{overflow-wrap:break-word}.whitespace-nowrap{white-space:nowrap}.text-\[\#027eb5\]{color:#027eb5}.text-\[\#111b21\]{color:#111b21}.text-\[\#8696a0\]{color:#8696a0}.text-\[\#54656f\]{color:#54656f}.text-\[\#667781\]{color:#667781}.text-\[\#808080\]{color:gray}.text-\[\#856404\]{color:#856404}.text-\[\#aebac1\]{color:#aebac1}.text-whatsapp{color:var(--color-whatsapp)}.text-white{color:var(--color-white)}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.filter{filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-200{--tw-duration:.2s;transition-duration:.2s}@media (hover:hover){:is(:where(.group):hover .group-hover\:opacity-100){opacity:1}:is(:where(.group\/tooltip):hover .group-hover\/tooltip\:block){display:block}.hover\:text-\[\#54656f\]:hover{color:#54656f}}.focus\:outline-none:focus{--tw-outline-style:none;outline-style:none}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}
+\ No newline at end of file
+diff --git a/Whatsapp_Chat_Exporter/utility.py b/Whatsapp_Chat_Exporter/utility.py
+index 8817b7c..81359ac 100644
+--- a/Whatsapp_Chat_Exporter/utility.py
++++ b/Whatsapp_Chat_Exporter/utility.py
+@@ -869,6 +869,30 @@ def determine_metadata(content: sqlite3.Row, init_msg: str | None) -> Markup | N
+     return msg
+ 
+ 
++def get_prebuilt_tailwind(output_folder: str, offline_static: str) -> Markup:
++    """
++    Copies the default template's prebuilt stylesheet next to the pages and returns its <link>.
++
++    The stylesheet (static/tailwind.css) is built ahead from whatsapp.html with Tailwind CSS 4
++    (scripts/tailwind/build_stylesheet.py), so the pages need no script and nothing is downloaded,
++    when the export is made or when a page is opened. It is copied on every export, so it always
++    matches the template.
++
++    Args:
++        output_folder (str): The folder where offline static files will be stored.
++        offline_static (str): The subfolder name for static files.
++
++    Returns:
++        Markup: The <link> element for the page head.
++    """
++    static_folder = os.path.join(output_folder, offline_static)
++    os.makedirs(static_folder, exist_ok=True)
++    shutil.copyfile(os.path.join(os.path.dirname(__file__), "static", "tailwind.css"),
++                    os.path.join(static_folder, "tailwind.css"))
++    href = "/".join(offline_static.replace("\\", "/").rstrip("/").split("/") + ["tailwind.css"])
++    return Markup(f'<link rel="stylesheet" href="{escape(href)}">')
++
++
+ def get_status_location(output_folder: str, offline_static: str | None) -> str:
+     """
+     Gets the location of the W3.CSS file, either from web or local storage.
+diff --git a/pyproject.toml b/pyproject.toml
+index ff05a9e..f635d15 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -58,7 +58,7 @@ where = ["."]
+ include = ["Whatsapp_Chat_Exporter"]
+ 
+ [tool.setuptools.package-data]
+-Whatsapp_Chat_Exporter = ["*.html"]
++Whatsapp_Chat_Exporter = ["*.html", "static/*.css"]
+ 
+ [dependency-groups]
+ dev = [
+diff --git a/scripts/tailwind/build_stylesheet.py b/scripts/tailwind/build_stylesheet.py
+new file mode 100644
+index 0000000..25fe9ee
+--- /dev/null
++++ b/scripts/tailwind/build_stylesheet.py
+@@ -0,0 +1,48 @@
++#!/usr/bin/env python3
++"""Build Whatsapp_Chat_Exporter/static/tailwind.css from whatsapp.html with Tailwind CSS 4.
++
++The default template's colours are its own `@theme` block (in <style type="text/tailwindcss">);
++this script takes that block from the template, so the stylesheet and the template cannot drift
++apart, and scans the template for the classes it uses. Run it after changing whatsapp.html:
++
++    npm install tailwindcss@4.3.5 @tailwindcss/cli@4.3.5
++    python scripts/tailwind/build_stylesheet.py [path/to/node_modules/.bin/tailwindcss]
++
++The output starts with Tailwind's MIT notice, which must stay in the file.
++"""
++import os
++import re
++import subprocess
++import sys
++import tempfile
++
++ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++TEMPLATE = os.path.join(ROOT, "Whatsapp_Chat_Exporter", "whatsapp.html")
++OUTPUT = os.path.join(ROOT, "Whatsapp_Chat_Exporter", "static", "tailwind.css")
++
++
++def theme_block(template_text):
++    m = re.search(r'<style type="text/tailwindcss">\s*(@theme\s*\{.*?\})\s*</style>', template_text, re.S)
++    if not m:
++        sys.exit("No @theme block in whatsapp.html")
++    return m.group(1)
++
++
++def main():
++    cli = sys.argv[1] if len(sys.argv) > 1 else "tailwindcss"
++    with open(TEMPLATE, encoding="utf-8") as fh:
++        theme = theme_block(fh.read())
++    source = TEMPLATE.replace("\\", "/")
++    css = f'@import "tailwindcss" source(none);\n@source "{source}";\n{theme}\n'
++    # the input sits next to node_modules, where Tailwind looks for "tailwindcss"
++    project = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(cli)))) if os.sep in cli or "/" in cli else os.getcwd()
++    with tempfile.TemporaryDirectory(dir=project) as tmp:
++        src = os.path.join(tmp, "input.css")
++        with open(src, "w", encoding="utf-8") as fh:
++            fh.write(css)
++        subprocess.run([cli, "-i", src, "-o", OUTPUT, "--minify"], check=True, cwd=tmp)
++    print(f"Wrote {OUTPUT} ({os.path.getsize(OUTPUT):,} bytes)")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/test_android_html_generation.py b/tests/test_android_html_generation.py
+index 161bedb..2d2bef5 100644
+--- a/tests/test_android_html_generation.py
++++ b/tests/test_android_html_generation.py
+@@ -177,7 +177,8 @@ def test_tailwind_checksum_mismatch_prevents_html_generation(tmp_path, monkeypat
+     with patch("urllib.request.urlopen") as mock_urlopen:
+         mock_urlopen.return_value.__enter__.return_value.read.return_value = b"unexpected script"
+         with pytest.raises(ValueError, match="Tailwind CSS checksum mismatch"):
+-            android_handler.create_html(chats, str(output), offline_static="assets")
++            # a custom template: the default one with --offline uses the prebuilt stylesheet (Awan)
++            android_handler.create_html(chats, str(output), template="custom.html", offline_static="assets")
+ 
+     assert not list(output.glob("*.html"))
+ 
+diff --git a/tests/test_offline_prebuilt_css.py b/tests/test_offline_prebuilt_css.py
+new file mode 100644
+index 0000000..f0f8bf9
+--- /dev/null
++++ b/tests/test_offline_prebuilt_css.py
+@@ -0,0 +1,79 @@
++"""--offline with the default template: a stylesheet built ahead is copied next to the pages and
++linked; the pages need no script, and nothing is downloaded (Awan's own change, not upstream)."""
++import os
++import re
++import urllib.request
++
++import pytest
++
++from Whatsapp_Chat_Exporter import android_handler
++from Whatsapp_Chat_Exporter.data_model import ChatCollection, ChatStore, Message
++from Whatsapp_Chat_Exporter.utility import Device, get_prebuilt_tailwind
++
++HERE = os.path.dirname(android_handler.__file__)
++PACKAGED = os.path.join(HERE, "static", "tailwind.css")
++TEMPLATE = os.path.join(HERE, "whatsapp.html")
++HEADLINE = "Chat history with ??"
++
++
++@pytest.fixture
++def no_network(monkeypatch):
++    def refuse(*args, **kwargs):
++        raise AssertionError("no download is expected")
++    monkeypatch.setattr(urllib.request, "urlopen", refuse)
++
++
++def _chat_collection():
++    data = ChatCollection()
++    chat = data.add_chat("15550001111@s.whatsapp.net", ChatStore(Device.ANDROID, "Alice"))
++    message = Message(from_me=False, timestamp=1700000000, time=1700000000, key_id="A1", message_type=0)
++    message.data = "hello"
++    chat.add_message("A1", message)
++    return data
++
++
++def test_offline_links_the_prebuilt_stylesheet(tmp_path, no_network):
++    android_handler.create_html(_chat_collection(), str(tmp_path), offline_static="static", no_avatar=True,
++                                headline=HEADLINE)
++    page = (tmp_path / "15550001111-Alice.html").read_text(encoding="utf-8")
++    assert '<link rel="stylesheet" href="static/tailwind.css">' in page
++    assert "<script src=" not in page.split("</head>")[0]
++    assert "cdnjs" not in page and "cdn.tailwindcss" not in page
++    assert (tmp_path / "static" / "tailwind.css").read_bytes() == open(PACKAGED, "rb").read()
++    assert not (tmp_path / "static" / "w3.css").exists() and not (tmp_path / "static" / "tailwindcss.js").exists()
++
++
++def test_without_offline_nothing_changes(tmp_path):
++    android_handler.create_html(_chat_collection(), str(tmp_path), no_avatar=True, headline=HEADLINE)
++    page = (tmp_path / "15550001111-Alice.html").read_text(encoding="utf-8")
++    assert "tailwind.css" not in page and "<script src=" in page
++    assert not (tmp_path / "static").exists()
++
++
++def test_nested_offline_folder_is_a_url(tmp_path):
++    link = get_prebuilt_tailwind(str(tmp_path), "assets\\css")
++    assert str(link) == '<link rel="stylesheet" href="assets/css/tailwind.css">'
++
++
++def test_stylesheet_has_the_template_theme():
++    """Rebuild with scripts/tailwind/build_stylesheet.py when the template's @theme changes."""
++    css = open(PACKAGED, encoding="utf-8").read()
++    theme = re.search(r"@theme\s*\{(.*?)\}", open(TEMPLATE, encoding="utf-8").read(), re.S).group(1)
++    colours = re.findall(r"(--color-[\w-]+):\s*([^;]+);", theme)
++    assert colours
++    for name, value in colours:
++        assert re.search(re.escape(name) + r":\s*" + re.escape(value.strip()), css, re.I), name
++
++
++def test_stylesheet_covers_the_template():
++    """A class the template uses but the stylesheet lacks means it was not rebuilt."""
++    css = open(PACKAGED, encoding="utf-8").read()
++    for cls in ("bg-whatsapp-light", "bg-whatsapp-dark", "bg-whatsapp-chat-light", "max-w-[80%]", "bg-[#FFF3C5]",
++                "text-[#027eb5]", "underline", "break-words", "rounded-lg", "bg-black/5", "rounded-md"):
++        selector = "." + re.sub(r"([\[\]#%/:.])", r"\\\1", cls)
++        assert re.search(re.escape(selector) + r"[\s,:{]", css), selector
++
++
++def test_stylesheet_carries_the_tailwind_license():
++    head = open(PACKAGED, encoding="utf-8").read(200)
++    assert head.startswith("/*! tailwindcss v4") and "MIT License" in head
+-- 
+2.43.0
+
