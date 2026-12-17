@@ -242,18 +242,22 @@ Get-FileHash .\Awan_Chat_Archiver_Setup_<version>.exe -Algorithm SHA256
 
 محتويات مجلد الأرشيف:
 
+<div dir="rtl">
+
 | # | المسار | المحتوى |
 |---|---|---|
-| 1 | `*.html` | صفحة لكل محادثة، يكتبها المحرك |
-| 2 | `Static\tailwind.css` | تنسيق الصفحات، فتظهر كما ينبغي دون إنترنت |
-| 3 | `WhatsApp\` | النسخة كما نُسخت من الهاتف، بوسائطها |
-| 4 | `Text\` | نسخة نصية لكل محادثة (إن فُعّلت) |
-| 5 | `JSON\` | نسخة JSON (إن فُعّلت) |
-| 6 | `Awan\archive.json` | متى وكيف صُنع هذا الأرشيف، والتصفية إن وُجدت |
-| 7 | `Awan\Reports\` | `summary.txt` و`verify-summary.txt` و`verify-chats.csv` و`verify-details.txt` و`orphaned-media.csv` |
-| 8 | `Awan\Database\` | قواعد البيانات بعد فك التشفير |
-| 9 | `Awan\Logs\` | `run.log` و`engine.log` |
-| 10 | `Awan\search.db` | فهرس البحث |
+| 1 | &lrm;`*.html`&lrm; | صفحة لكل محادثة، يكتبها المحرك |
+| 2 | &lrm;`Static\tailwind.css`&lrm; | تنسيق الصفحات، فتظهر كما ينبغي دون إنترنت |
+| 3 | &lrm;`WhatsApp\`&lrm; | النسخة كما نُسخت من الهاتف، بوسائطها |
+| 4 | &lrm;`Text\`&lrm; | نسخة نصية لكل محادثة (إن فُعّلت) |
+| 5 | &lrm;`JSON\`&lrm; | نسخة JSON (إن فُعّلت) |
+| 6 | &lrm;`Awan\archive.json`&lrm; | متى وكيف صُنع هذا الأرشيف، والتصفية إن وُجدت |
+| 7 | &lrm;`Awan\Reports\`&lrm; | `summary.txt` و`verify-summary.txt` و`verify-chats.csv` و`verify-details.txt` و`orphaned-media.csv` |
+| 8 | &lrm;`Awan\Database\`&lrm; | قواعد البيانات بعد فك التشفير |
+| 9 | &lrm;`Awan\Logs\`&lrm; | `run.log` و`engine.log` |
+| 10 | &lrm;`Awan\search.db`&lrm; | فهرس البحث |
+
+</div>
 
 ## المحرك: WhatsApp Chat Exporter
 
