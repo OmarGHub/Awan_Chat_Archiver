@@ -38,7 +38,7 @@ def app_version():
 
 
 def step(n, text):
-    print(f"\n[{n}/6] {text}", flush=True)
+    print(f"\n[{n}/7] {text}", flush=True)
 
 
 def run(cmd, **kw):
