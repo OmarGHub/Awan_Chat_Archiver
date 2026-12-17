@@ -10,7 +10,9 @@ all your archives can be **searched** together. English and Arabic interface.
 WhatsApp is a trademark of WhatsApp LLC. Awan Chat Archiver is not affiliated with, sponsored or
 endorsed by WhatsApp or Meta.
 
-<!-- Screenshots (from an invented backup, never a real one) go here, in docs/screenshots/. -->
+<p align="center"><img src="docs/screenshots/en-2-result.png" alt="An archive verified OK, with the verification table"></p>
+
+The screenshots come from an invented backup made by `tools/make_demo_backup.py`, never from a real one.
 
 ## What it does
 
@@ -84,6 +86,13 @@ The program is not signed yet, so Windows may show "Windows protected your PC": 
 3. **Settings**: extra formats (plain text copy, JSON), page splitting, media options, filters
    (dates, numbers), compatibility with FAT drives, detailed log.
 
+<p align="center"><img src="docs/screenshots/en-3-search.png" alt="Searching all archives for a word"></p>
+
+<p align="center">
+<img src="docs/screenshots/en-1-new-archive.png" width="49%" alt="The New archive screen, filled in">
+<img src="docs/screenshots/en-4-settings.png" width="49%" alt="The Settings screen">
+</p>
+
 What the archive folder holds:
 
 | # | Path | Contents |
@@ -106,6 +115,8 @@ Reading the WhatsApp database and writing the chat pages is done by
 license). The pages are its pages, in its default template. Awan Chat Archiver is a Windows front
 end around it, which adds the key check, the verification, the never-delete moves, orphaned media,
 search and chat export.
+
+<p align="center"><img src="docs/screenshots/en-5-chat-page.png" width="320" alt="A chat page written by the engine, opened in a browser"></p>
 
 The bundled engine is the official release 0.14.0 with two changes (details and patch files in
 [docs/ENGINE.md](docs/ENGINE.md)):
@@ -170,6 +181,10 @@ Developed by OMAR A ALHWAIRTH.
 
 العلامة التجارية WhatsApp مملوكة لشركة WhatsApp LLC، والبرنامج Awan Chat Archiver غير تابع لواتساب
 أو Meta، ولا برعايتهما أو اعتمادهما.
+
+<p align="center"><img src="docs/screenshots/ar-2-result.png" alt="أرشيف نتيجة تحققه سليم، مع جدول التحقق"></p>
+
+اللقطات من نسخة مختلَقة تصنعها الأداة `tools/make_demo_backup.py`، لا من نسخة حقيقية أبداً.
 
 ## ما الذي يفعله
 
@@ -240,6 +255,13 @@ Get-FileHash .\Awan_Chat_Archiver_Setup_<version>.exe -Algorithm SHA256
 3. **الإعدادات:** صيغ إضافية (نسخة نصية، JSON)، وتقسيم الصفحات، وخيارات الوسائط، والتصفية (فترة،
    أرقام)، والتوافق مع أقراص FAT، والسجل المفصّل.
 
+<p align="center"><img src="docs/screenshots/ar-3-search.png" alt="البحث عن كلمة في كل الأرشيفات"></p>
+
+<p align="center" dir="rtl">
+<img src="docs/screenshots/ar-1-new-archive.png" width="49%" alt="شاشة أرشفة جديدة مملوءة">
+<img src="docs/screenshots/ar-4-settings.png" width="49%" alt="شاشة الإعدادات">
+</p>
+
 محتويات مجلد الأرشيف:
 
 <div dir="rtl">
@@ -265,6 +287,8 @@ Get-FileHash .\Awan_Chat_Archiver_Setup_<version>.exe -Algorithm SHA256
 [WhatsApp Chat Exporter](https://github.com/KnugiHK/WhatsApp-Chat-Exporter) لصاحبه KnugiHK (رخصة
 MIT). والصفحات صفحاته، بقالبه الافتراضي. أما Awan Chat Archiver فواجهة لويندوز حوله، تضيف فحص
 المفتاح، والتحقق، ونقل السابق بدل حذفه، والوسائط اليتيمة، والبحث، وتصدير المحادثات.
+
+<p align="center"><img src="docs/screenshots/ar-5-chat-page.png" width="320" alt="صفحة محادثة كتبها المحرك، مفتوحة في المتصفح"></p>
 
 والمحرك المضمّن هو إصداره الرسمي 0.14.0 مع تغييرين (التفاصيل وملفات الرقع في
 [docs/ENGINE.md](docs/ENGINE.md)):
