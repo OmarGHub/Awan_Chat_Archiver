@@ -1,0 +1,8 @@
+# Text is stored with LF endings; batch files are always checked out with CRLF,
+# because cmd can misread labels (goto) in a batch file with LF endings.
+* text=auto
+*.bat text eol=crlf
+*.whl binary
+*.ico binary
+*.png binary
+*.zip binary
