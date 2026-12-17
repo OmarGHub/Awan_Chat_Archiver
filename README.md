@@ -59,14 +59,15 @@ phone and copy the zip.
    [Releases](https://github.com/OmarGHub/Awan_Chat_Archiver/releases) page. A zip that runs
    without installing is published too.
 2. Check that the file is the one published: its SHA-256 value must match the one in the release
-   notes. In PowerShell, in the folder that holds the file:
-
-   ```
-   Get-FileHash .\Awan_Chat_Archiver_Setup_<version>.exe -Algorithm SHA256
-   ```
-
+   notes (the command is below this list).
 3. Run it. The setup asks once whether to install for you only (no administrator rights, the
    default) or for all users.
+
+To compute the SHA-256 value in PowerShell, in the folder that holds the file:
+
+```
+Get-FileHash .\Awan_Chat_Archiver_Setup_<version>.exe -Algorithm SHA256
+```
 
 The program is not signed yet, so Windows may show "Windows protected your PC": choose
 *More info* › *Run anyway*, after checking the SHA-256 value.
@@ -77,7 +78,7 @@ The program is not signed yet, so Windows may show "Windows protected your PC": 
    exported from the phone or Google Contacts to add names, with the country code for numbers that
    have none. *Include hidden chats* is on for every run. A line above *Start archiving* shows the current
    settings; when anything filters the archive it turns yellow and lists each filter.
-2. **Search**: type words; Arabic spelling variants match (أ إ آ ا, ة ه, ى ي, diacritics ignored).
+2. **Search**: type words; Arabic text matches across hamza forms, taa marbuta and alef maqsura, ignoring diacritics and tatweel.
    Double-click a result to open its page in the browser at that message. *Export chats…* saves the
    chosen chats as zip files.
 3. **Settings**: extra formats (plain text copy, JSON), page splitting, media options, filters
