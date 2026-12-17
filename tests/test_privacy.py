@@ -49,3 +49,23 @@ def test_drive_paths_are_found(tmp_path):
 
 def test_kit_source_is_clean():
     assert privacy_check.scan(os.path.join(HERE, "..")) == []
+
+
+def test_built_program_check(tmp_path):
+    """pip writes the local wheel's folder into direct_url.json (seen in the published 0.1.27 files):
+    the build removes it, and the check of the built program stops it if it stays."""
+    app = tmp_path / "Awan_Chat_Archiver" / "_internal"
+    meta = app / "whatsapp_chat_exporter-1.0.dist-info"
+    meta.mkdir(parents=True)
+    build = E + r"\Awan\Archiver_Build"
+    (meta / "direct_url.json").write_text('{"url": "file:///' + build.replace("\\", "/") + '/wheels/x.whl"}',
+                                          encoding="utf-8")
+    # upstream's README in the metadata, with its own example paths: not flagged
+    (meta / "METADATA").write_text("Name: x\nC" + ":\\Users\\[Username]\\AppData\n", encoding="utf-8")
+    (app / "notes.txt").write_text("built in " + build + "\\dist\n", encoding="utf-8")
+    (app / "clean.txt").write_text("nothing here\n", encoding="utf-8")
+    found = privacy_check.scan_built(str(tmp_path), [build])
+    assert sorted(f.split(":")[0].replace(os.sep, "/").split("/")[-1] for f in found) == ["direct_url.json", "notes.txt"]
+    (meta / "direct_url.json").unlink()
+    (app / "notes.txt").unlink()
+    assert privacy_check.scan_built(str(tmp_path), [build]) == []

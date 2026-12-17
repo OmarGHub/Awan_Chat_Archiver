@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.1.28 (2026-12-18), engine 0.14.0+awan.2
+
+From the repository session, after the first public release (0.1.27): the published files held
+`_internal/whatsapp_chat_exporter-0.14.0+awan.2.dist-info/direct_url.json`, which pip writes when it
+installs from a local wheel, with that wheel's folder on the build computer.
+- `build/build.py` 1.4.0, new step 6 "Privacy" before the zip and setup file: removes every
+  `direct_url.json` from the program folder's package metadata, then runs
+  `tools/privacy_check.py --built` over the program folder; any finding stops the build with nothing
+  zipped.
+- `tools/privacy_check.py` 1.2.0, `--built`: a built program is mostly other people's files, so it
+  looks for what the build computer could leave: its own folders (source, build folder, and on
+  Windows the user's home), with back or forward slashes or as a file:/// URL, in every text file
+  and package metadata file, and any file:// URL in package metadata. Upstream text in the metadata
+  (the engine's README, with example paths and keys) is not flagged. Checked on the Linux build:
+  the leftover file was the only finding, and nothing else in the program folder, binaries
+  included, holds a build folder.
+- New test. 75 tests.
+
 ## 0.1.27 (2026-12-17), engine 0.14.0+awan.2
 
 - Engine `0.14.0+awan.2`: the same two changes on the official 0.14.0, with pull request #296 as it

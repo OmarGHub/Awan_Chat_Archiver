@@ -5,12 +5,20 @@ with a real name, any other path on a drive letter (a folder on someone's comput
 and Program Files pass), e-mail addresses other than GitHub's noreply form, and a 64-digit hex key
 other than the invented test key. The invented test numbers (+1 555 01xx) and key are allowed.
 Usage: python tools/privacy_check.py <folder>
+
+A built program (--built, run by build/build.py before the zip and setup file are made) is mostly
+other people's files, so there it looks for what the build machine could leave behind: its own
+folders (source, build folder, Python, the user's home), with back or forward slashes or as a file:///
+URL, in every text file and in every file of a package's metadata (*.dist-info, where pip writes
+direct_url.json with the local wheel's folder); and any file:// URL in that metadata. Upstream
+text there (a README with example paths and keys) is not flagged.
+Usage: python tools/privacy_check.py --built <program folder> <machine folder> [<machine folder> ...]
 """
 import os
 import re
 import sys
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 TEST_KEY = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 RULES = [
@@ -53,7 +61,44 @@ def scan(root):
     return found
 
 
+def _norm(t):
+    return t.replace("\\\\", "/").replace("\\", "/").lower()
+
+
+def scan_built(root, machine_folders):
+    """Findings in a built program folder: a folder of the build machine in any text file or package
+    metadata file, and any file:// URL in package metadata."""
+    needles = sorted({_norm(f).rstrip("/") for f in machine_folders if f and len(f.strip("\\/")) > 3}, key=len,
+                     reverse=True)
+    found = []
+    for dp, dn, fn in os.walk(root):
+        dn[:] = [d for d in dn if d != "__pycache__"]
+        meta = dp.endswith(".dist-info")
+        for f in fn:
+            p = os.path.join(dp, f)
+            if not (f.lower().endswith(TEXT) or meta):
+                continue
+            try:
+                text = open(p, encoding="utf-8").read()
+            except (UnicodeDecodeError, OSError):
+                continue
+            low = _norm(text)
+            hits = [low.find(n) for n in needles if n in low]
+            if meta and "file://" in low:
+                hits.append(low.find("file://"))
+            if hits:
+                found.append(f"{os.path.relpath(p, root)}:{low.count(chr(10), 0, min(hits)) + 1}: "
+                             "folder of the build machine")
+    return found
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--built":
+        found = scan_built(sys.argv[2], sys.argv[3:])
+        for x in found:
+            print("PRIVATE DATA? " + x)
+        print(f"Privacy check of the built program: {len(found)} finding(s)")
+        return 1 if found else 0
     root = sys.argv[1] if len(sys.argv) > 1 else "."
     found = scan(root)
     for x in found:

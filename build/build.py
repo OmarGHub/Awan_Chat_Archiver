@@ -8,7 +8,9 @@ Steps (English output only):
   3. PyInstaller: <build-dir>/dist/Awan_Chat_Archiver
   4. Licenses of every bundled component copied into the program folder (licenses/)
   5. Self-test of the built program
-  6. Output: <build-dir>/output/Awan_Chat_Archiver_<version>.zip, the setup file (if Inno Setup is
+  6. Privacy: pip's direct_url.json files removed (they name the wheel's folder on this computer),
+     then tools/privacy_check.py --built over the program folder; any finding stops the build
+  7. Output: <build-dir>/output/Awan_Chat_Archiver_<version>.zip, the setup file (if Inno Setup is
      installed) and a .sha256 file next to each
 """
 import argparse
@@ -20,7 +22,7 @@ import subprocess
 import sys
 import zipfile
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = "Awan_Chat_Archiver"
@@ -135,7 +137,24 @@ def main():
     exe = os.path.join(app_dir, APP + ("_Console.exe" if os.name == "nt" else "_Console"))
     run([exe, "--selftest"])
 
-    step(6, "Zip and setup file")
+    step(6, "Privacy")
+    removed = 0
+    for dp, _d, fn in os.walk(app_dir):
+        if "direct_url.json" in fn and dp.endswith(".dist-info"):
+            os.remove(os.path.join(dp, "direct_url.json"))      # pip writes the local wheel's path here
+            removed += 1
+    print(f"  {removed} direct_url.json file(s) removed")
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import privacy_check
+    machine = [ROOT, bdir] + ([os.path.expanduser("~")] if os.name == "nt" else [])   # the venv is in bdir
+    found = privacy_check.scan_built(app_dir, machine)
+    for x in found:
+        print("  PRIVATE DATA? " + x)
+    if found:
+        sys.exit(f"Build stopped: {len(found)} privacy finding(s) in the program folder. Nothing was zipped.")
+    print("  Privacy check of the built program: 0 finding(s)")
+
+    step(7, "Zip and setup file")
     os.makedirs(out, exist_ok=True)
     zpath = os.path.join(out, f"{APP}_{ver}.zip")
     if os.path.exists(zpath):

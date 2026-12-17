@@ -10,7 +10,7 @@ WhatsApp is a trademark of WhatsApp LLC. Not affiliated with, sponsored or endor
 
 APP_NAME = "Awan Chat Archiver"
 APP_ID = "Awan_Chat_Archiver"          # folders, mutex, installer
-APP_VERSION = "0.1.27"
+APP_VERSION = "0.1.28"
 AUTHOR = "OMAR A ALHWAIRTH"
 AUTHOR_AR = "عمر أحمد الحويرث"
 LICENSE_ID = "GPL-3.0-or-later"
