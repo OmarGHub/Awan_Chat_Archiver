@@ -15,7 +15,7 @@ from ..i18n import is_rtl, tr
 from .pages import _esc, page_frame
 from .widgets import SELECTED_TEXT, Card, DateField, date_range_error, button, h1, hint, hrow, label, ltr, message
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 
 class HtmlDelegate(QStyledItemDelegate):
@@ -116,9 +116,11 @@ class SearchPage(QWidget):
         self.table.setWordWrap(True)
         self.table.setItemDelegateForColumn(5, HtmlDelegate(self.table))
         h = self.table.horizontalHeader()
-        for i in range(5):
-            h.setSectionResizeMode(i, QHeaderView.ResizeToContents)
+        h.setSectionResizeMode(0, QHeaderView.ResizeToContents)
+        for i in range(1, 5):
+            h.setSectionResizeMode(i, QHeaderView.Fixed)        # fitted to their texts in fit_columns()
         h.setSectionResizeMode(5, QHeaderView.Stretch)
+        self.fit_columns()
         self.table.doubleClicked.connect(lambda _i: self.open_selected())
         self.table.setMinimumHeight(260)
         c.addWidget(self.table, 1)
@@ -203,9 +205,25 @@ class SearchPage(QWidget):
                      highlighted(r["text"], q)]
             for j, v in enumerate(cells):
                 self.table.setItem(i, j, QTableWidgetItem(v))
+        self.fit_columns()
         self.table.resizeRowsToContents()
         if self.rows:
             self.table.selectRow(0)
+
+    FIT_MAX = 320        # a longer archive, chat or sender name wraps rather than squeeze the messages
+
+    def fit_columns(self):
+        """Archive, chat, date and sender columns as wide as their longest text (heading included),
+        measured with the table's own font after the style sheet applies, so the date is never cut
+        and a name does not wrap (sized by Qt to their contents, they were measured too narrow)."""
+        t = self.table
+        t.ensurePolished()
+        fm = t.fontMetrics()
+        for col in range(1, 5):
+            texts = [t.horizontalHeaderItem(col).text()] + [t.item(r, col).text() for r in range(t.rowCount())
+                                                            if t.item(r, col)]
+            width = max(fm.horizontalAdvance(x) for x in texts) + 28
+            t.setColumnWidth(col, width if col == 3 else min(width, self.FIT_MAX))
 
     def open_selected(self):
         from .app import open_message

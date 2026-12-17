@@ -9,9 +9,10 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QFrame, QGridLayout
 
 from .. import config, engine, i18n, pipeline, sources, verify
 from ..i18n import is_rtl, tr
-from .widgets import (BAD_TEXT, MUTED, OK_TEXT, Card, Note, PathField, button, h1, hint, hrow, label, ltr)
+from .widgets import (BAD_TEXT, MUTED, OK_TEXT, Card, Note, PathField, button, files_text, h1, hint, hrow, label, ltr,
+                      size_text)
 
-VERSION = "1.1.3"
+VERSION = "1.1.4"
 
 
 def page_frame():
@@ -224,8 +225,7 @@ class SetupPage(QWidget):
             except sources.SourceError as e:
                 self.src_info.setText(str(e))
                 return
-            self.src_info.setText(tr("Size {s} GB · {f} files").format(s=ltr(f"{src.size / 1e9:.1f}"),
-                                                                       f=ltr(f"{src.files:,}")))
+            self.src_info.setText(tr("Size {s} · {files}").format(s=size_text(src.size), files=files_text(src.files)))
         elif os.path.exists(p):
             self.src_info.setText(tr("The size and the key are checked when you start."))
         else:

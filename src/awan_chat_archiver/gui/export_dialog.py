@@ -22,17 +22,10 @@ from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QComboBox, QDial
 
 from .. import export as ex
 from ..i18n import tr
-from .widgets import BAD_TEXT, MUTED, Note, PathField, ask, button, hint, hrow, label, ltr, message
+from .widgets import (BAD_TEXT, MUTED, Note, PathField, ask, button, hint, hrow, label, ltr, message,  # noqa: F401
+                      size_text)
 
-VERSION = "1.3.0"
-
-
-def size_text(n):
-    if n >= 1e9:
-        return tr("{s} GB").format(s=ltr(f"{n / 1e9:.2f}"))
-    if n >= 1e6:
-        return tr("{s} MB").format(s=ltr(f"{n / 1e6:.0f}"))
-    return tr("{s} KB").format(s=ltr(f"{max(1, round(n / 1e3))}"))
+VERSION = "1.3.1"
 
 
 def privacy_text(count):

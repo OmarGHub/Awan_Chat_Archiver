@@ -130,7 +130,12 @@ AR = {
     "Orphaned media": "الوسائط اليتيمة",
     "Open failed folder": "فتح مجلد الفشل",
     "Date range only: {a} to {b} (in Settings)": "فترة محددة فقط: {a} إلى {b} (من الإعدادات)",
-    "Size {s} GB · {f} files": "الحجم {s} GB · {f} ملف",
+    "Size {s} · {files}": "الحجم {s} · {files}",
+    "1 file": "ملف واحد",
+    "2 files": "ملفان",
+    "{n} files (3 to 10)": "{n} ملفات",
+    "{n} files (hundreds)": "{n} ملف",
+    "{n} files": "{n} ملفاً",
     "This folder holds a previous archive. It will be moved to {p} before starting, never deleted.":
         "يوجد أرشيف سابق في هذا المجلد. سيُنقل قبل البدء إلى {p} ولا يُحذف.",
     "Only chats of these numbers: {n} (in Settings)": "محادثات هذه الأرقام فقط: {n} (من الإعدادات)",

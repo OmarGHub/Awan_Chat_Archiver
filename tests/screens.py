@@ -25,7 +25,6 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from awan_chat_archiver import config, i18n, pipeline  # noqa: E402
 from awan_chat_archiver.gui import app as gapp  # noqa: E402
-from awan_chat_archiver.gui.widgets import STYLE  # noqa: E402
 from make_fake_backup import KEY, make  # noqa: E402
 
 
@@ -85,8 +84,7 @@ def main(out_dir):
     config.save(s)
 
     app = QApplication(sys.argv)
-    app.setStyle("Fusion")
-    app.setStyleSheet(STYLE)
+    gapp.apply_look(app)       # as the program looks: windows11 on Windows, Fusion elsewhere
     from awan_chat_archiver import terms
     for lang in ("ar", "en"):
         i18n.set_lang(lang)

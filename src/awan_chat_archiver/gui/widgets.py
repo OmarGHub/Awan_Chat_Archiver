@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (QCalendarWidget, QFileDialog, QFrame, QHBoxLayout
 
 from ..i18n import tr
 
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 
 ACCENT = "#005FB8"
 OK_BG, OK_BORDER, OK_TEXT = "#DFF6DD", "#9FD89F", "#0B5A0B"
@@ -329,3 +329,31 @@ def hrow(*items, spacing=8, stretch_last=False):
         else:
             lay.addLayout(it)
     return lay
+
+
+def size_text(n):
+    """A size in the unit that fits it: "1.15 GB", "33 MB", "12 KB"."""
+    if n >= 1e9:
+        return tr("{s} GB").format(s=ltr(f"{n / 1e9:.2f}"))
+    if n >= 1e6:
+        return tr("{s} MB").format(s=ltr(f"{n / 1e6:.0f}"))
+    return tr("{s} KB").format(s=ltr(f"{max(1, round(n / 1e3))}"))
+
+
+def files_text(n):
+    """A number of files, with the counted form each language needs (Arabic: ملف واحد، ملفان،
+    3 to 10 ملفات، 11 to 99 ملفاً، and a round hundred ملف)."""
+    if n == 1:
+        return tr("1 file")
+    if n == 2:
+        return tr("2 files")
+    num = ltr(f"{n:,}")
+    if 3 <= n % 100 <= 10:
+        text = tr("{n} files (3 to 10)")
+    elif n % 100 in (0, 1, 2):
+        text = tr("{n} files (hundreds)")
+    else:
+        text = tr("{n} files")
+    if text in ("{n} files (3 to 10)", "{n} files (hundreds)"):   # one plural form (English): the plain one
+        text = tr("{n} files")
+    return text.format(n=num)

@@ -201,8 +201,19 @@ def build_wa(path):
     db.close()
 
 
+def waencrypt():
+    """wa-crypt-tools' waencrypt next to this Python (the build environment's Scripts or bin folder),
+    so it is found without that folder on PATH; else from PATH."""
+    folder = os.path.dirname(sys.executable)
+    for name in ("waencrypt.exe", "waencrypt"):
+        for d in (folder, os.path.join(folder, "Scripts"), os.path.join(folder, "bin")):
+            if os.path.isfile(os.path.join(d, name)):
+                return os.path.join(d, name)
+    return "waencrypt"
+
+
 def encrypt(plain, out, contact=False):
-    subprocess.run(["waencrypt", "--type", "15", KEY, plain, out], check=True,
+    subprocess.run([waencrypt(), "--type", "15", KEY, plain, out], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if contact:
         # Contact backups (wa.db) have no feature byte after the header length, unlike msgstore.

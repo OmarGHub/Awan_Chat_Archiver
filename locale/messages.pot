@@ -200,10 +200,6 @@ msgid "Reminder: this chat also belongs to other people. Make sure it reaches on
 msgstr ""
 
 #: src/awan_chat_archiver/gui/export_dialog.py
-msgid "{s} KB"
-msgstr ""
-
-#: src/awan_chat_archiver/gui/export_dialog.py
 msgid "Export chats"
 msgstr ""
 
@@ -217,14 +213,6 @@ msgstr ""
 
 #: src/awan_chat_archiver/gui/export_dialog.py
 msgid "Preparing…"
-msgstr ""
-
-#: src/awan_chat_archiver/gui/export_dialog.py
-msgid "{s} GB"
-msgstr ""
-
-#: src/awan_chat_archiver/gui/export_dialog.py
-msgid "{s} MB"
 msgstr ""
 
 #: src/awan_chat_archiver/gui/export_dialog.py
@@ -720,7 +708,7 @@ msgid "Date range only: {a} to {b} (in Settings)"
 msgstr ""
 
 #: src/awan_chat_archiver/gui/pages.py
-msgid "Size {s} GB · {f} files"
+msgid "Size {s} · {files}"
 msgstr ""
 
 #: src/awan_chat_archiver/gui/pages.py
@@ -1116,11 +1104,35 @@ msgid "The first date is after the second. Swap them, or pick them again."
 msgstr ""
 
 #: src/awan_chat_archiver/gui/widgets.py
+msgid "1 file"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "2 files"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "{n} files (3 to 10)"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "{n} files"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/widgets.py
 msgid "Browse…"
 msgstr ""
 
 #: src/awan_chat_archiver/gui/widgets.py
 msgid "Choose a date"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "{s} KB"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "{n} files (hundreds)"
 msgstr ""
 
 #: src/awan_chat_archiver/gui/widgets.py
@@ -1137,6 +1149,14 @@ msgstr ""
 
 #: src/awan_chat_archiver/gui/widgets.py
 msgid "Clear"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "{s} GB"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/widgets.py
+msgid "{s} MB"
 msgstr ""
 
 #: src/awan_chat_archiver/gui/widgets.py

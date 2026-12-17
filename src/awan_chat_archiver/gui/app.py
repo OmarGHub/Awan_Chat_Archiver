@@ -18,7 +18,7 @@ from .search_page import SearchPage, add_archive
 from .settings_page import SettingsPage
 from .widgets import STYLE, ask, button, h1, hint, label, ltr, message
 
-VERSION = "1.5.1"
+VERSION = "1.6.0"
 
 try:
     from .. import _build_info
@@ -356,6 +356,16 @@ def install_error_handler():
     return hook
 
 
+def apply_look(app):
+    """The program's look: Windows 11's own style where Qt has it (else Fusion), Segoe UI on Windows,
+    and the program's style sheet. Also used by tests/screens.py, so screenshots look like the program."""
+    from PySide6.QtWidgets import QStyleFactory
+    app.setStyle("windows11" if "windows11" in [k.lower() for k in QStyleFactory.keys()] else "Fusion")
+    if os.name == "nt":
+        app.setFont(QFont("Segoe UI", 10))
+    app.setStyleSheet(STYLE)
+
+
 def run():
     app = QApplication(sys.argv)
     install_error_handler()
@@ -364,13 +374,7 @@ def run():
         return 0
     settings = config.load()
     i18n.set_lang(settings.get("ui_lang") or i18n.system_lang())
-    if "windows11" in [k.lower() for k in __import__("PySide6.QtWidgets", fromlist=["QStyleFactory"]).QStyleFactory.keys()]:
-        app.setStyle("windows11")
-    else:
-        app.setStyle("Fusion")
-    if os.name == "nt":
-        app.setFont(QFont("Segoe UI", 10))
-    app.setStyleSheet(STYLE)
+    apply_look(app)
     app.setWindowIcon(app_icon())
     try:
         from PySide6.QtCore import QLibraryInfo, QLocale, QTranslator

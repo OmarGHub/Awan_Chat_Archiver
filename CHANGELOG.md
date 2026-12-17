@@ -16,7 +16,19 @@ installs from a local wheel, with that wheel's folder on the build computer.
   (the engine's README, with example paths and keys) is not flagged. Checked on the Linux build:
   the leftover file was the only finding, and nothing else in the program folder, binaries
   included, holds a build folder.
-- New test. 75 tests.
+- New test.
+
+From the repository session's look at the published 0.1.27:
+- Under the backup's path, its size in the unit that fits it ("74 KB", "1.15 GB" in place of
+  "0.0 GB") and its files counted in each language's form (Arabic: ملف واحد، ملفان، 6 ملفات،
+  2,597 ملفاً، 100 ملف). `widgets.size_text()` (moved from the export dialog) and `files_text()`.
+- Search results: the archive, chat, date and sender columns as wide as their longest text (up to
+  320 points for a name), measured after the style sheet applies; the date was cut and names wrapped.
+- `tests/screens.py` uses the program's own look (`app.apply_look()`: windows11 on Windows, Fusion
+  elsewhere), so screenshots look like the program.
+- `tools/make_demo_backup.py` and the test backup call `waencrypt` from the Python's own folder
+  (the build environment's Scripts), not from PATH.
+- New tests: sizes and file counts in both languages, search columns. 77 tests.
 
 ## 0.1.27 (2026-12-17), engine 0.14.0+awan.2
 
