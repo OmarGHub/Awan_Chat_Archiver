@@ -145,8 +145,28 @@ msgid "WhatsApp is a trademark of WhatsApp LLC. This program is not affiliated w
 msgstr "العلامة التجارية WhatsApp مملوكة لشركة WhatsApp LLC، وهذا البرنامج غير تابع لواتساب أو Meta، ولا برعايتهما أو اعتمادهما."
 
 #: src/awan_chat_archiver/gui/app.py
-msgid "Works offline: it sends nothing and never saves the key."
-msgstr "يعمل دون إنترنت: لا يرسل شيئاً ولا يحفظ المفتاح أبداً."
+msgid "Works offline and never saves the key. It contacts GitHub only to check for updates."
+msgstr "يعمل دون إنترنت ولا يحفظ المفتاح أبداً، ولا يتصل بـ GitHub إلا للتحقق من التحديثات."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Check for updates"
+msgstr "التحقق من التحديثات"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "You have the latest version."
+msgstr "لديك آخر إصدار."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "A newer version is available."
+msgstr "يتوفر إصدار أحدث."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "GitHub could not be reached."
+msgstr "تعذّر الوصول إلى GitHub."
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Not while an archive is being made."
+msgstr "ليس أثناء الأرشفة."
 
 #: src/awan_chat_archiver/gui/app.py
 msgid "New archive"
@@ -169,12 +189,12 @@ msgid "Stop archiving? The partial output will be moved to _Failed and the previ
 msgstr "إيقاف الأرشفة؟ سيُنقل الناتج الناقص إلى _Failed ويعود الأرشيف السابق إلى مكانه."
 
 #: src/awan_chat_archiver/gui/app.py
-msgid "Archiving is running. Stop it and close? The partial output will be moved to _Failed and the previous archive put back."
-msgstr "الأرشفة جارية. إيقافها والإغلاق؟ سيُنقل الناتج الناقص إلى _Failed ويعود الأرشيف السابق إلى مكانه."
+msgid "Checking…"
+msgstr "جارٍ التحقق…"
 
 #: src/awan_chat_archiver/gui/app.py
-msgid "Version {v}"
-msgstr "الإصدار {v}"
+msgid "Archiving is running. Stop it and close? The partial output will be moved to _Failed and the previous archive put back."
+msgstr "الأرشفة جارية. إيقافها والإغلاق؟ سيُنقل الناتج الناقص إلى _Failed ويعود الأرشيف السابق إلى مكانه."
 
 #: src/awan_chat_archiver/gui/app.py
 msgid "Engine: WhatsApp Chat Exporter {v}"
@@ -189,8 +209,20 @@ msgid "Free software under the GNU General Public License, version 3 or later ({
 msgstr "برنامج حر برخصة جنو العمومية، الإصدار 3 أو أحدث ({id})."
 
 #: src/awan_chat_archiver/gui/app.py
+msgid "Releases page"
+msgstr "صفحة الإصدارات"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Version {v}"
+msgstr "الإصدار {v}"
+
+#: src/awan_chat_archiver/gui/app.py
 msgid "Something went wrong in the window. Nothing was deleted. The details are in:"
 msgstr "حدث خطأ في النافذة. لم يُحذف شيء. التفاصيل في:"
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "built {d}"
+msgstr "بُني في {d}"
 
 #: src/awan_chat_archiver/gui/export_dialog.py
 msgid "Reminder: these chats also belong to other people. Make sure they reach only those entitled to see them. This responsibility is yours alone."
@@ -1029,6 +1061,26 @@ msgid "Helps when reporting a problem; the log grows larger."
 msgstr "يفيد عند التبليغ عن خلل، ويكبر حجمه."
 
 #: src/awan_chat_archiver/gui/settings_page.py
+msgid "8. Updates"
+msgstr "8. التحديثات"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Check for updates at start"
+msgstr "التحقق من التحديثات عند التشغيل"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Asks GitHub for the latest version number only"
+msgstr "يسأل GitHub عن رقم آخر إصدار فقط"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Download the update automatically"
+msgstr "تنزيل التحديث تلقائياً"
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Downloads the new version's file and checks its fingerprint"
+msgstr "ينزّل ملف الإصدار الجديد ويتحقق من بصمته"
+
+#: src/awan_chat_archiver/gui/settings_page.py
 msgid "Save"
 msgstr "حفظ"
 
@@ -1099,6 +1151,58 @@ msgstr "تضمين هذه الأرقام فقط"
 #: src/awan_chat_archiver/gui/settings_page.py
 msgid "Exclude these numbers"
 msgstr "استبعاد هذه الأرقام"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Release notes"
+msgstr "ملاحظات الإصدار"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Download the update"
+msgstr "نزّل التحديث"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Later"
+msgstr "لاحقاً"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Open the folder"
+msgstr "افتح المجلد"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Version {v} is available"
+msgstr "يتوفر الإصدار {v}"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Downloading {v}…"
+msgstr "جارٍ تنزيل {v}…"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Install after the archive finishes"
+msgstr "ثبّت بعد انتهاء الأرشفة"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Close the program and install"
+msgstr "أغلق البرنامج وثبّت"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "The file's fingerprint did not match, so it was deleted"
+msgstr "لم تطابق بصمة الملف فحُذف"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Try again"
+msgstr "حاول مجدداً"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "{v} downloaded and its fingerprint matches"
+msgstr "نُزّل {v} وطابقت بصمته"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "The file could not be checked, so it was not downloaded"
+msgstr "تعذّر التحقق من الملف فلم يُنزَّل"
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "The update could not be downloaded"
+msgstr "تعذّر تنزيل التحديث"
 
 #: src/awan_chat_archiver/gui/widgets.py
 msgid "The first date is after the second. Swap them, or pick them again."

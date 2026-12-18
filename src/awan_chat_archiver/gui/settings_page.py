@@ -11,7 +11,7 @@ from ..i18n import is_rtl, tr
 from .pages import page_frame
 from .widgets import Card, DateField, Note, date_range_error, button, h1, hint, hrow, label, message
 
-VERSION = "1.2.1"
+VERSION = "1.3.0"
 
 
 class SettingsPage(QWidget):
@@ -113,6 +113,18 @@ class SettingsPage(QWidget):
         card = Card(tr("7. Diagnostics"))
         self.debug = self._check(card, tr("Detailed log"), tr("Helps when reporting a problem; the log grows larger."))
         right.addWidget(card)
+
+        card = Card(tr("8. Updates"))
+        self.up_check = self._check(card, tr("Check for updates at start"), tr("Asks GitHub for the latest version number only"))
+        # under the first, indented: it can be chosen only with it
+        self.up_download = QCheckBox(tr("Download the update automatically"))
+        self.up_download.setStyleSheet("QCheckBox { margin-%s: 26px; }" % ("right" if is_rtl() else "left"))
+        card.add(self.up_download)
+        h = hint(tr("Downloads the new version's file and checks its fingerprint"))
+        h.setContentsMargins(0, 0, 52, 4) if is_rtl() else h.setContentsMargins(52, 0, 0, 4)
+        card.add(h)
+        self.up_check.toggled.connect(self._update_options)
+        right.addWidget(card)
         c.addStretch(1)
 
         self.save_btn = button(tr("Save"), primary=True)
@@ -159,6 +171,16 @@ class SettingsPage(QWidget):
         self.exc.setText(s["exclude_numbers"])
         self.fix_dot.setChecked(s["fix_dot_files"])
         self.debug.setChecked(s["debug_log"])
+        self.up_check.setChecked(s["update_check"])
+        self.up_download.setChecked(s["update_check"] and s["update_download"])
+        self._update_options()
+
+    def _update_options(self):
+        """Downloading by itself only with checking by itself."""
+        on = self.up_check.isChecked()
+        self.up_download.setEnabled(on)
+        if not on:
+            self.up_download.setChecked(False)
 
     def _values(self):
         """What the form holds, as it would be saved."""
@@ -174,6 +196,8 @@ class SettingsPage(QWidget):
             "date_from": self.d1.text().strip(), "date_to": self.d2.text().strip(),
             "include_numbers": self.inc.text().strip(), "exclude_numbers": self.exc.text().strip(),
             "fix_dot_files": self.fix_dot.isChecked(), "debug_log": self.debug.isChecked(),
+            "update_check": self.up_check.isChecked(),
+            "update_download": self.up_check.isChecked() and self.up_download.isChecked(),
         }
 
     def has_changes(self):

@@ -28,7 +28,28 @@ From the repository session's look at the published 0.1.27:
   elsewhere), so screenshots look like the program.
 - `tools/make_demo_backup.py` and the test backup call `waencrypt` from the Python's own folder
   (the build environment's Scripts), not from PATH.
-- New tests: sizes and file counts in both languages, search columns. 77 tests.
+- New tests: sizes and file counts in both languages, search columns.
+
+Updates (Omar's design; nothing is asked of GitHub unless the user wants it):
+- Settings, new card "8. Updates": "Check for updates at start" and under it "Download the update
+  automatically", both off by default; the second can be chosen only with the first.
+- About: "Check for updates" (works at any time), the build date, and a link to the Releases page.
+  Its line on privacy now says the program contacts GitHub only to check for updates.
+- A bar under the tabs: a newer version is available (Release notes, Download the update, Later);
+  downloading, with Cancel; downloaded and its fingerprint matches (Close the program and install,
+  or for a copy that runs without installing, Open the folder); the fingerprint did not match, so
+  the file was deleted; no fingerprint to check it with, so it was not downloaded; or the download
+  stopped (Try again).
+- `update.py` 1.0.0: one request for the latest release (no version, language or id is sent; GitHub
+  requires a User-Agent). The file is the setup program when this copy was installed (its
+  uninstaller is beside it), else the zip; saved in the local Updates folder, which keeps only the
+  newest; checked against the SHA-256 GitHub records for it, or the one in the release notes.
+  Nothing is checked or downloaded while an archive is being made, and installing waits for it to
+  finish. Without internet the check gives up quietly after 8 seconds.
+- `build.py` writes the build date for the About window.
+- New tests: a local server plays GitHub (the release, its files, a wrong fingerprint, none, no
+  internet, cancelling), the settings' rule, and that nothing is asked when the settings are off.
+  87 tests.
 
 ## 0.1.27 (2026-12-17), engine 0.14.0+awan.2
 

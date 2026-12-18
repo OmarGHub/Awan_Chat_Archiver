@@ -14,6 +14,7 @@ Steps (English output only):
      installed) and a .sha256 file next to each
 """
 import argparse
+import datetime
 import hashlib
 import importlib.metadata as md
 import os
@@ -122,7 +123,8 @@ def main():
     step(2, "Build info")
     info = os.path.join(ROOT, "src", "awan_chat_archiver", "_build_info.py")
     with open(info, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f'"""Written by build/build.py."""\nPUBLIC = {bool(a.public)}\n')
+        fh.write(f'"""Written by build/build.py."""\nPUBLIC = {bool(a.public)}\n'
+                 f'BUILD_DATE = "{datetime.date.today().isoformat()}"\n')
 
     step(3, "PyInstaller")
     shutil.rmtree(dist, ignore_errors=True)

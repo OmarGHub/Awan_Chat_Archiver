@@ -10,7 +10,7 @@ import tempfile
 
 from . import APP_ID
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 DEFAULTS = {
     "ui_lang": None,              # None: follow Windows on first start
@@ -40,6 +40,8 @@ DEFAULTS = {
     "exclude_numbers": "",
     "fix_dot_files": False,
     "debug_log": False,
+    "update_check": False,        # off unless the user turns it on: the program contacts nothing by itself
+    "update_download": False,     # only with update_check
     # known archives for search: [{"name": ..., "path": ...}]
     "archives": [],
 }

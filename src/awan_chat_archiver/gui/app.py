@@ -11,20 +11,23 @@ from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import (QApplication, QDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QPushButton,
                                QStackedWidget, QVBoxLayout, QWidget)
 
-from .. import APP_ID, APP_NAME, APP_VERSION, AUTHOR, AUTHOR_AR, HOMEPAGE, LICENSE_ID, config, engine, i18n
+from .. import APP_ID, APP_NAME, APP_VERSION, AUTHOR, AUTHOR_AR, HOMEPAGE, LICENSE_ID, config, engine, i18n, update
 from ..i18n import tr
 from .pages import ResultPage, RunPage, SetupPage
 from .search_page import SearchPage, add_archive
+from .update_bar import UpdateBar, Updater
 from .settings_page import SettingsPage
 from .widgets import STYLE, ask, button, h1, hint, label, ltr, message
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 
 try:
     from .. import _build_info
     PUBLIC_BUILD = bool(getattr(_build_info, "PUBLIC", False))
+    BUILD_DATE = getattr(_build_info, "BUILD_DATE", "")
 except ImportError:
     PUBLIC_BUILD = False
+    BUILD_DATE = ""
 
 
 def resource(*parts):
@@ -63,20 +66,47 @@ class Worker(QObject):
 
 
 class AboutDialog(QDialog):
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, updater=None):
         super().__init__(parent)
         self.setWindowTitle(tr("About"))
         lay = QVBoxLayout(self)
         lay.setSpacing(8)
         lay.addWidget(h1(APP_NAME))
-        lay.addWidget(label(tr("Version {v}").format(v=ltr(APP_VERSION)), wrap=False))
+        lay.addWidget(label(tr("Version {v}").format(v=ltr(APP_VERSION))
+                            + (" · " + tr("built {d}").format(d=ltr(BUILD_DATE)) if BUILD_DATE else ""), wrap=False))
         lay.addWidget(label(tr("Engine: WhatsApp Chat Exporter {v}").format(v=ltr(engine.engine_version())), wrap=False))
         lay.addWidget(label(tr("Developed by {name}").format(name=AUTHOR_AR if i18n.is_rtl() else AUTHOR), wrap=False))
         lay.addWidget(hint(tr("Free software under the GNU General Public License, version 3 or later ({id}).")
                            .format(id=LICENSE_ID)))
         lay.addWidget(hint(tr("WhatsApp is a trademark of WhatsApp LLC. This program is not affiliated with, "
                                "sponsored or endorsed by WhatsApp or Meta.")))
-        lay.addWidget(hint(tr("Works offline: it sends nothing and never saves the key.")))
+        lay.addWidget(hint(tr("Works offline and never saves the key. It contacts GitHub only to check for "
+                               "updates.")))
+        if updater is not None:
+            up = QHBoxLayout()
+            check = button(tr("Check for updates"))
+            status = label("", wrap=False)
+            releases = QLabel(f'<a href="{update.RELEASES}">{tr("Releases page")}</a>')
+            releases.setOpenExternalLinks(True)
+            texts = {"latest": tr("You have the latest version."), "available": tr("A newer version is available."),
+                     "error": tr("GitHub could not be reached."), "busy": tr("Not while an archive is being made.")}
+
+            def ask_github():
+                status.setText(tr("Checking…"))
+                check.setEnabled(False)
+                updater.check(manual=True)
+
+            def answer(kind):
+                status.setText(texts.get(kind, ""))
+                check.setEnabled(True)
+            check.clicked.connect(ask_github)
+            updater.checked.connect(answer)
+            self.finished.connect(lambda _r: updater.checked.disconnect(answer))
+            up.addWidget(check)
+            up.addWidget(status)
+            up.addStretch(1)
+            up.addWidget(releases)
+            lay.addLayout(up)
         row = QHBoxLayout()
         b = button(tr("Licenses"))
         b.clicked.connect(lambda: open_path(resource("THIRD_PARTY_NOTICES.md")))
@@ -97,9 +127,11 @@ class MainWindow(QMainWindow):
         self.s = settings
         self.thread = None
         self.worker = None
+        self.updater = Updater(settings, self)     # lives with the window; the bar is made anew with it
         self.setWindowTitle(APP_NAME)
         self.resize(1040, 860)
         self.build()
+        QTimer.singleShot(1500, self.updater.check_at_start)   # only if the user turned it on
 
     # ------------------------------------------------------------------ layout
     def build(self, keep_tab=0):
@@ -134,10 +166,11 @@ class MainWindow(QMainWindow):
         self.lang_btn.clicked.connect(self.switch_lang)
         about = QPushButton(tr("About"))
         about.setObjectName("tab")
-        about.clicked.connect(lambda: AboutDialog(self).exec())
+        about.clicked.connect(lambda: AboutDialog(self, self.updater).exec())
         bl.addWidget(self.lang_btn)
         bl.addWidget(about)
         lay.addWidget(bar)
+        lay.addWidget(UpdateBar(self.updater, self))
 
         self.stack = QStackedWidget()
         lay.addWidget(self.stack, 1)
@@ -199,6 +232,7 @@ class MainWindow(QMainWindow):
     def start_run(self, opts):
         self._show_result = False
         self.lang_btn.setEnabled(False)
+        self.updater.set_busy(True)
         self.run_page.begin()
         self.stack.setCurrentWidget(self.run_page)
         self.thread = QThread()
@@ -221,6 +255,7 @@ class MainWindow(QMainWindow):
         log_path = self.worker.p.log_path or ""
         self.thread = self.worker = None
         self.lang_btn.setEnabled(True)
+        self.updater.set_busy(False)
         self.setup.clear_key()
         self.run_page.finish(out)
         if out.ok and out.indexed is not None:
@@ -245,6 +280,7 @@ class MainWindow(QMainWindow):
             self.worker.p.stop()
             self.thread.quit()
             self.thread.wait(120000)
+        self.updater.shutdown()
         e.accept()
 
 

@@ -144,7 +144,27 @@ msgid "WhatsApp is a trademark of WhatsApp LLC. This program is not affiliated w
 msgstr ""
 
 #: src/awan_chat_archiver/gui/app.py
-msgid "Works offline: it sends nothing and never saves the key."
+msgid "Works offline and never saves the key. It contacts GitHub only to check for updates."
+msgstr ""
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Check for updates"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "You have the latest version."
+msgstr ""
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "A newer version is available."
+msgstr ""
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "GitHub could not be reached."
+msgstr ""
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Not while an archive is being made."
 msgstr ""
 
 #: src/awan_chat_archiver/gui/app.py
@@ -168,11 +188,11 @@ msgid "Stop archiving? The partial output will be moved to _Failed and the previ
 msgstr ""
 
 #: src/awan_chat_archiver/gui/app.py
-msgid "Archiving is running. Stop it and close? The partial output will be moved to _Failed and the previous archive put back."
+msgid "Checking…"
 msgstr ""
 
 #: src/awan_chat_archiver/gui/app.py
-msgid "Version {v}"
+msgid "Archiving is running. Stop it and close? The partial output will be moved to _Failed and the previous archive put back."
 msgstr ""
 
 #: src/awan_chat_archiver/gui/app.py
@@ -188,7 +208,19 @@ msgid "Free software under the GNU General Public License, version 3 or later ({
 msgstr ""
 
 #: src/awan_chat_archiver/gui/app.py
+msgid "Releases page"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "Version {v}"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/app.py
 msgid "Something went wrong in the window. Nothing was deleted. The details are in:"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/app.py
+msgid "built {d}"
 msgstr ""
 
 #: src/awan_chat_archiver/gui/export_dialog.py
@@ -1028,6 +1060,26 @@ msgid "Helps when reporting a problem; the log grows larger."
 msgstr ""
 
 #: src/awan_chat_archiver/gui/settings_page.py
+msgid "8. Updates"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Check for updates at start"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Asks GitHub for the latest version number only"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Download the update automatically"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/settings_page.py
+msgid "Downloads the new version's file and checks its fingerprint"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/settings_page.py
 msgid "Save"
 msgstr ""
 
@@ -1097,6 +1149,58 @@ msgstr ""
 
 #: src/awan_chat_archiver/gui/settings_page.py
 msgid "Exclude these numbers"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Release notes"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Download the update"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Later"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Open the folder"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Version {v} is available"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Downloading {v}…"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Install after the archive finishes"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Close the program and install"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "The file's fingerprint did not match, so it was deleted"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "Try again"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "{v} downloaded and its fingerprint matches"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "The file could not be checked, so it was not downloaded"
+msgstr ""
+
+#: src/awan_chat_archiver/gui/update_bar.py
+msgid "The update could not be downloaded"
 msgstr ""
 
 #: src/awan_chat_archiver/gui/widgets.py
