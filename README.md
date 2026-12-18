@@ -32,9 +32,13 @@ The screenshots come from an invented backup made by `tools/make_demo_backup.py`
 `_Previous\<name>\Run-NN` first. If a run fails or is stopped, the new output is moved to
 `_Failed\<name>\Run-NN` and the previous archive is moved back. Deleting old runs is left to you.
 
-**Privacy.** Archiving needs no internet connection and the program sends nothing anywhere (tested
-on real backups with the computer offline). The key is never written to any file and is
-cleared after every run. The archive itself holds your messages in readable form: keep it on an
+**Privacy.** Archiving needs no internet connection (tested on real backups with the computer
+offline), and nothing from your backups or archives is ever sent anywhere. The program contacts
+GitHub only to check for updates: when you press *Check for updates* in About, or at every start
+if you turn that on in Settings (it is off). It asks for the latest version number and, if you
+choose, downloads that version's file; it sends no version, language or ID of its own, though
+GitHub sees the request as it sees any visit to a website. The key is never written to any file and
+is cleared after every run. The archive itself holds your messages in readable form: keep it on an
 encrypted drive (BitLocker, VeraCrypt) or in an encrypted 7-Zip file (AES-256).
 
 ## What it does not do
@@ -84,7 +88,11 @@ The program is not signed yet, so Windows may show "Windows protected your PC": 
    Double-click a result to open its page in the browser at that message. *Export chats…* saves the
    chosen chats as zip files.
 3. **Settings**: extra formats (plain text copy, JSON), page splitting, media options, filters
-   (dates, numbers), compatibility with FAT drives, detailed log.
+   (dates, numbers), compatibility with FAT drives, detailed log, updates.
+4. **Updates**: *Check for updates* in About at any time, or in Settings *Check for updates at
+   start* and, with it, *Download the update automatically* (both off). A downloaded file is kept
+   only if its SHA-256 matches the one GitHub records for it on the Releases page; otherwise it is
+   deleted. Installing is always your choice, and waits while an archive is being made.
 
 <p align="center"><img src="docs/screenshots/en-3-search.png" alt="Searching all archives for a word"></p>
 
@@ -203,8 +211,11 @@ Developed by OMAR A ALHWAIRTH.
 وإن فشل التشغيل أو أوقفته نُقل الناتج الجديد إلى &lrm;`_Failed\<name>\Run-NN`&lrm; وعاد الأرشيف السابق إلى
 مكانه. وحذف التشغيلات القديمة متروك لك.
 
-**الخصوصية.** لا تحتاج الأرشفة إلى إنترنت، ولا يرسل البرنامج شيئاً إلى أي مكان (جُرّب على نسخ
-حقيقية والحاسوب غير متصل). والمفتاح لا يُكتب في أي ملف، ويُمسح بعد كل أرشفة. أما الأرشيف نفسه ففيه
+**الخصوصية.** لا تحتاج الأرشفة إلى إنترنت (جُرّب على نسخ حقيقية والحاسوب غير متصل)، ولا يُرسل شيء من
+نسخك أو أرشيفاتك إلى أي مكان. ولا يتصل البرنامج إلا بـ GitHub، وللتحقق من التحديثات فقط: حين تضغط
+*التحقق من التحديثات* في نافذة «حول»، أو عند كل تشغيل إن فعّلت ذلك في الإعدادات (وهو مطفأ). يسأل عن رقم
+آخر إصدار، وينزّل ملفه إن اخترت ذلك؛ ولا يرسل رقم إصداره ولا لغته ولا أي معرّف، لكن GitHub يرى الطلب كما
+يرى أي زيارة لموقع. والمفتاح لا يُكتب في أي ملف، ويُمسح بعد كل أرشفة. أما الأرشيف نفسه ففيه
 رسائلك مقروءة، فاحفظه على قرص مشفّر (BitLocker أو VeraCrypt) أو في ملف 7-Zip مشفّر (AES-256).
 
 ## ما لا يفعله
@@ -253,7 +264,11 @@ Get-FileHash .\Awan_Chat_Archiver_Setup_<version>.exe -Algorithm SHA256
    وانقر نقراً مزدوجاً على نتيجة لتُفتح صفحتها في المتصفح عند الرسالة نفسها. وزر *تصدير المحادثات…*
    يحفظ المحادثات المختارة ملفات مضغوطة.
 3. **الإعدادات:** صيغ إضافية (نسخة نصية، JSON)، وتقسيم الصفحات، وخيارات الوسائط، والتصفية (فترة،
-   أرقام)، والتوافق مع أقراص FAT، والسجل المفصّل.
+   أرقام)، والتوافق مع أقراص FAT، والسجل المفصّل، والتحديثات.
+4. **التحديثات:** زر *التحقق من التحديثات* في نافذة «حول» في أي وقت، أو في الإعدادات *التحقق من التحديثات
+   عند التشغيل* ومعه *تنزيل التحديث تلقائياً* (وكلاهما مطفأ). ولا يُحتفظ بالملف المنزَّل إلا إذا طابقت
+   بصمته SHA-256 البصمةَ التي يسجّلها GitHub له في صفحة الإصدارات، وإلا حُذف. والتثبيت قرارك دائماً،
+   وينتظر حتى تنتهي الأرشفة الجارية.
 
 <p align="center"><img src="docs/screenshots/ar-3-search.png" alt="البحث عن كلمة في كل الأرشيفات"></p>
 
